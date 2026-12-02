@@ -154,7 +154,7 @@ const FAQS = [
   },
   {
     q: "Can I spread the cost?",
-    a: "Yes. With Payment Assist you can spread the cost of your repair over 3 or 6 monthly instalments, interest free, subject to eligibility.",
+    a: "Spread the cost at 0% interest with Payment Assist. Subject to status, credit and affordability checks. Terms and conditions apply. Late fees may apply.",
   },
 ];
 
@@ -340,11 +340,10 @@ export default function WetBeltReplacementPage() {
             ✉️ Email us: {SITE.email}
           </a>
           <p className="mt-6 text-sm text-slate-400">
-            Spread the cost interest free with{" "}
             <Link href="/payment-finance" className="font-semibold text-brand-400 underline underline-offset-2">
-              Payment Assist
-            </Link>
-            , subject to eligibility.
+              Spread the cost at 0% interest with Payment Assist.
+            </Link>{" "}
+            Subject to status, credit and affordability checks. Terms and conditions apply. Late fees may apply.
           </p>
         </Reveal>
       </section>

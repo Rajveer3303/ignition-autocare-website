@@ -86,7 +86,7 @@ export const SERVICE_LINKS = [
   { label: "Collection & Delivery", href: "/collection-delivery-service" },
   { label: "Courtesy Cars", href: "/courtesy-cars" },
   { label: "Vehicle Recovery", href: "/local-recovery" },
-  { label: "0% Finance", href: "/payment-finance" },
+  { label: "Payment Options", href: "/payment-finance" },
 ];
 
 /** mobileOnly: the desktop header row is full, so these show in the phone menu only. */
@@ -115,7 +115,7 @@ export const QUICK_LINKS = [
   { label: "Contact Us", href: "/contact-us" },
   { label: "Free Video Health Check", href: "/video-health-check" },
   { label: "Courtesy Cars", href: "/courtesy-cars" },
-  { label: "0% Finance – Payment Assist", href: "/payment-finance" },
+  { label: "Payment Options", href: "/payment-finance" },
   { label: "Bosch Approved Garage", href: "/bosch-approved" },
 ];
 

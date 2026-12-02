@@ -334,30 +334,23 @@ export default function HomePage() {
 
       <VideoHealthCheck />
 
-      {/* Payment Assist */}
+      {/* Payment Assist: approved wording only (see app/payment-finance/page.tsx) */}
       <section className="container-site py-10 sm:py-16">
         <Reveal>
-          <div className="grid items-center gap-6 overflow-hidden rounded-3xl border border-ink-900/5 bg-slate-50 p-5 sm:gap-8 sm:p-8 lg:grid-cols-[1fr_auto] lg:p-10">
-            <div>
-              <h2 className="section-title">Facing an unexpected repair?</h2>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-500">
-                We offer payment assistance: spread your invoice over 3, 4 or 6 months,
-                interest-free, subject to approval. Terms and eligibility apply—please ask for
-                details.
-              </p>
-              <h3 className="mt-6 text-lg font-bold text-ink-900">Spread the cost of your booking</h3>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-500">
-                If your booking is £100 or more, you can use Payment Assist to pay in 4
-                interest-free instalments.
-              </p>
-            </div>
+          <div className="overflow-hidden rounded-3xl border border-ink-900/5 bg-slate-50 p-5 sm:p-8 lg:p-10">
+            <h2 className="section-title">Facing an unexpected repair?</h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-500">
+              <Link href="/payment-finance" className="font-semibold text-ink-900 underline underline-offset-2">
+                Spread the cost at 0% interest with Payment Assist.
+              </Link>{" "}
+              Subject to status, credit and affordability checks. Terms and conditions apply. Late fees may apply.
+            </p>
             <Image
-              src="/images/payment-assist.svg"
-              unoptimized
-              alt="Payment Assist – spread the cost over interest-free instalments"
-              width={400}
-              height={240}
-              className="w-full max-w-xs justify-self-center rounded-2xl shadow-card lg:justify-self-end"
+              src="/images/payment-assist-banner.png"
+              alt="Ask to pay with Payment Assist. Buy now pay later with 0% interest. Spread the cost. Credit subject to status. 18+. Terms and conditions apply. Missed payments may affect your credit file and your ability to obtain credit in the future."
+              width={1800}
+              height={587}
+              className="mt-6 h-auto w-full rounded-2xl"
             />
           </div>
         </Reveal>
