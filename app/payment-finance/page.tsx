@@ -43,7 +43,7 @@ const BENEFITS = [
   },
   {
     title: "Transparent. No Surprises.",
-    text: "You'll know the exact monthly amount before you agree to anything. No hidden charges, no interest added later. What you see is what you pay.",
+    text: "You'll know the exact monthly amount before you agree to anything. The repayment amounts are set out clearly before you agree.",
     icon: <GaugeIcon />,
   },
 ];
@@ -67,7 +67,7 @@ const HOW_IT_WORKS = [
   },
   {
     title: "Pay monthly, interest free",
-    text: "Your repayments come out automatically over the agreed term. No interest. No fees. Just the original invoice amount split equally.",
+    text: "Your repayments come out automatically over the agreed term. Your invoice amount is split equally across the agreed term.",
   },
 ];
 
@@ -86,7 +86,7 @@ const FAQS = [
   },
   {
     q: "Is it really 0% interest?",
-    a: "Yes — 100% interest free. You repay only the amount on your invoice, split equally over your chosen term. There are no hidden fees or interest charges.",
+    a: "Yes — 100% interest free. You repay only the amount on your invoice, split equally over your chosen term.",
   },
   {
     q: "What's the minimum and maximum amount I can finance?",
