@@ -49,7 +49,7 @@ const SERVICES = [
   },
   {
     title: "Transparent Pricing",
-    text: "Recovery and repair costs are quoted clearly before any work starts. Nothing is added to your bill without your approval. You decide what gets done.",
+    text: "Recovery and repair costs are quoted clearly before any work starts. No hidden fees, no shock invoices. You decide what gets done.",
     icon: <TagIcon />,
   },
   {
@@ -97,7 +97,7 @@ const FAQS = [
   },
   {
     q: "What does vehicle recovery cost?",
-    a: "Use the instant price checker on this page — enter your postcode and you'll see an estimated price straight away. We confirm the final price on the phone before we set off, so you know the cost before we set off.",
+    a: "Use the instant price checker on this page — enter your postcode and you'll see an estimated price straight away. We confirm the final price on the phone before we set off, so there are no hidden charges added later.",
   },
   {
     q: "Can you repair the car the same day?",
