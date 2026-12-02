@@ -144,8 +144,8 @@ export default function VideoHealthCheckPage() {
             Book your car in for a{" "}
             <Link href="/car-servicing" className="text-brand-600 underline underline-offset-2">
               full service
-            </Link>{" "}
-            and we&apos;ll include the video health check at no extra charge, as we do with every service.
+            </Link>
+            , and the video health check is included.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href="/book" className="btn-primary px-8 py-3 text-base">
