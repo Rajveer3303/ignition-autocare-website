@@ -331,7 +331,7 @@ const POSTS: BlogPost[] = [
         heading: "What changes the price?",
         paragraphs: [
           "The main things are engine size and the type of oil your car needs. Larger engines take more oil, and some cars need a specific manufacturer-approved oil. Some models also need extra parts at certain mileages, such as spark plugs or a cabin filter.",
-          "That is why we price by registration. Enter your reg on our booking page and you see the exact price for your car before you book.",
+          "That is why we price by registration. Enter your reg on our booking page and you see the exact price for your car before you book, with no hidden extras.",
         ],
       },
       {
