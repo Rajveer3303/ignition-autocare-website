@@ -78,7 +78,7 @@ const WHY_CHOOSE = [
   },
   {
     title: "Transparent Pricing",
-    text: "No hidden extras, only honest garage prices for MOT & repairs",
+    text: "Clear, upfront garage prices for MOT & repairs",
     icon: <TagIcon />,
   },
   {

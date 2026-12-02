@@ -271,7 +271,7 @@ export default function CarServicingPage() {
           An interim service starts from £107.57, a full service from £136.37
           and a major service from £207.65. Enter your reg on our{" "}
           <Link href="/book" className="font-semibold text-brand-600 hover:underline">booking page</Link> for the
-          exact price for your car, with no hidden extras. Not sure which one you need? Read our guide to{" "}
+          exact price for your car before you book. Not sure which one you need? Read our guide to{" "}
           <Link href="/blog/interim-full-or-major-service" className="font-semibold text-brand-600 hover:underline">
             interim, full or major servicing
           </Link>.
