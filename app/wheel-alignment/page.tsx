@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import CTASection from "@/components/CTASection";
 import FAQAccordion from "@/components/FAQAccordion";
 import FeatureCard from "@/components/FeatureCard";
@@ -92,6 +93,42 @@ export default function WheelAlignmentPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Our equipment — photos of the Hunter alignment system in the workshop */}
+      <section className="container-site py-10 sm:py-16">
+        <Reveal className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-900/5 bg-slate-50 p-5 sm:p-8">
+          <div className="max-w-3xl">
+            <p className="section-eyebrow">Our Equipment</p>
+            <h3 className="font-heading text-xl font-extrabold text-ink-900 sm:text-2xl">
+              Hunter computerised wheel alignment
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
+              Your car is aligned on our Hunter Engineering alignment system, set up on its own
+              dedicated alignment ramp. Cameras read targets clamped to each wheel, so the angles are
+              measured precisely and shown live on screen while our technician adjusts them to your
+              car&apos;s manufacturer specification.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Image
+              src="/images/garage/alignment-hunter-machine.jpg"
+              alt="Hunter Engineering wheel alignment system in the Ignition Autocare workshop, Castleford"
+              width={900}
+              height={1200}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
+            />
+            <Image
+              src="/images/garage/alignment-hunter-ramp.jpg"
+              alt="Technician setting up a car on the wheel alignment ramp with the Hunter system at Ignition Autocare"
+              width={900}
+              height={1200}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
+            />
+          </div>
+        </Reveal>
       </section>
 
       <TrustedGarage text="Fast service, trusted mechanics, and affordable prices — enter your registration for an instant wheel alignment quote." />
