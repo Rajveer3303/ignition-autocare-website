@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Wheel Alignment & Tracking in Castleford | Ignition Autocare",
   description:
-    "Front wheel alignment & tracking in Castleford to improve tyre life, fuel economy and safety. Book your alignment online today.",
+    "Full wheel alignment & tracking in Castleford to improve tyre life, fuel economy and safety. Book your alignment online today.",
 };
 
 const BENEFITS = [
@@ -30,7 +30,7 @@ const BENEFITS = [
 ];
 
 const SERVICES = [
-  { title: "2-Wheel / Front Wheel Tracking", text: "Ideal for front-wheel-drive vehicles to ensure straight, stable steering.", icon: <WheelIcon /> },
+  { title: "Full Wheel Alignment & Tracking", text: "Wheels set to manufacturer specification to ensure straight, stable steering.", icon: <WheelIcon /> },
   { title: "Suspension Adjustment After Repairs", text: "Ensures correct geometry and alignment after suspension or steering work.", icon: <WrenchIcon /> },
 ];
 
@@ -59,7 +59,7 @@ export default function WheelAlignmentPage() {
         price={{
           label: "Wheel alignment",
           amount: "from £59",
-          note: "Front wheel alignment and tracking.",
+          note: "Full wheel alignment and tracking.",
         }}
         title="Wheel Alignment & Tracking in Castleford"
         intro="At Ignition Autocare in Castleford, we provide precise wheel alignment and tracking to improve handling, safety, and tyre life. Our experts use advanced equipment to align your wheels to exact manufacturer standards."
