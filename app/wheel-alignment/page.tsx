@@ -20,8 +20,21 @@ import {
 export const metadata: Metadata = {
   title: "Wheel Alignment & Tracking in Castleford | Ignition Autocare",
   description:
-    "Front wheel alignment from £59 and 4 wheel alignment on our Hunter computerised machine for £99, in Castleford. Better tyre life, handling and safety. Book online today.",
+    "4 wheel alignment on our Hunter computerised machine in Castleford. Alignment check £40, most cars need 4 adjustments (£115 in total). Clear prices, book online today.",
 };
+
+const ALIGNMENT_PRICES: [string, string][] = [
+  ["Alignment check only", "£40"],
+  ["2 adjustments", "£59"],
+  ["3 adjustments", "£75"],
+  ["4 adjustments (most common)", "£115"],
+  ["5 adjustments", "£135"],
+  ["6 adjustments", "£155"],
+  ["7 adjustments", "£170"],
+  ["8 adjustments", "£185"],
+  ["9 adjustments", "£200"],
+  ["10 adjustments", "£215"],
+];
 
 const BENEFITS = [
   { title: "Prevents Uneven Tyre Wear", text: "Keeps your tyres lasting longer and saves you money on replacements.", icon: <WheelIcon /> },
@@ -31,8 +44,8 @@ const BENEFITS = [
 ];
 
 const SERVICES = [
-  { title: "Front Wheel Alignment · £59", text: "Front wheels (tracking) set to manufacturer specification for straight, stable steering and even tyre wear.", icon: <WheelIcon /> },
-  { title: "4 Wheel Alignment (Hunter) · £99", text: "All four wheels measured and adjusted on our Hunter computerised machine. Best for most modern cars, and after suspension work or new tyres.", icon: <GaugeIcon /> },
+  { title: "4 Wheel Alignment (Hunter)", text: "All four wheels measured and adjusted on our Hunter computerised machine to your car's manufacturer specification. From £40 — most cars £115.", icon: <WheelIcon /> },
+  { title: "After New Tyres", text: "New tyres wear out fast if the alignment is out. A check after fitting protects your investment.", icon: <GaugeIcon /> },
   { title: "Suspension Adjustment After Repairs", text: "Ensures correct geometry and alignment after suspension or steering work.", icon: <WrenchIcon /> },
 ];
 
@@ -49,7 +62,7 @@ const WHY = [
 ];
 
 const FAQS = [
-  { q: "What's the difference between front and 4 wheel alignment?", a: "A front wheel alignment sets the tracking on the front wheels only (£59). A 4 wheel alignment measures and adjusts the front and rear wheels together on our Hunter machine (£99), so all four wheels point the same way. Most modern cars have adjustable rear suspension, so a 4 wheel alignment gives the best result — we'll tell you which your car needs." },
+  { q: "How much does wheel alignment cost?", a: "The initial alignment check on our Hunter machine costs £40. If your car needs adjustments, the price depends on how many are needed, and the check is already included. Most cars need four adjustments, which is £115 in total. You'll see exactly what was out and what we corrected on the before-and-after printout." },
   { q: "How do I know if my car needs wheel alignment?", a: "Common signs include your car pulling to one side, uneven or rapid tyre wear, a crooked steering wheel when driving straight, or vibration through the steering wheel." },
   { q: "How long does an alignment take?", a: "A typical alignment takes around 30–60 minutes, depending on your vehicle and whether suspension components need attention first." },
   { q: "Should I get an alignment after suspension repairs?", a: "Yes — suspension or steering work can change your vehicle's geometry. An alignment afterwards ensures everything is set back to exact manufacturer specifications." },
@@ -61,13 +74,13 @@ export default function WheelAlignmentPage() {
       <PageHero
         price={{
           label: "Wheel alignment",
-          amount: "from £59",
-          note: "Front wheel alignment £59 · 4 wheel alignment on our Hunter machine £99.",
+          amount: "from £40",
+          note: "4 wheel alignment on our Hunter machine. Check £40 · most cars need 4 adjustments (£115).",
         }}
         title="Wheel Alignment & Tracking in Castleford"
         intro="At Ignition Autocare in Castleford, we provide precise wheel alignment and tracking to improve handling, safety, and tyre life. Our experts use advanced equipment to align your wheels to exact manufacturer standards."
         formLabel="Book Your Wheel Alignment"
-        service="wheel-alignment"
+        service="full-wheel-alignment"
         image="/images/garage/alignment-banner.jpg"
         imageAlt="Car on the alignment ramp with wheel alignment clamps fitted at Ignition Autocare"
         imagePosition="25% center"
@@ -95,9 +108,10 @@ export default function WheelAlignmentPage() {
               is guesswork.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
-              You get a before-and-after printout showing what was out and what we corrected. Choose a{" "}
-              <span className="font-semibold text-ink-900">front wheel alignment for £59</span> or a full{" "}
-              <span className="font-semibold text-ink-900">4 wheel alignment on the Hunter for £99</span>.
+              You get a before-and-after printout showing what was out and what we corrected. The
+              initial check is <span className="font-semibold text-ink-900">£40</span>; if your car needs
+              adjustments, the price depends on how many — most cars need four,{" "}
+              <span className="font-semibold text-ink-900">£115 in total</span>.
             </p>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -117,6 +131,30 @@ export default function WheelAlignmentPage() {
               sizes="(min-width: 640px) 50vw, 100vw"
               className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
             />
+          </div>
+
+          {/* Price list */}
+          <div className="mt-8">
+            <h3 className="font-heading text-lg font-extrabold text-ink-900">Hunter wheel alignment prices</h3>
+            <p className="mt-1 text-sm text-ink-600">
+              The initial alignment check costs £40. If your car needs adjustments, the prices below include the
+              check. Most cars need just four adjustments, which costs £115 in total.
+            </p>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-ink-900/10 bg-white">
+              <table className="w-full text-sm">
+                <thead className="bg-ink-900 text-white">
+                  <tr><th className="px-4 py-2.5 text-left font-semibold">Service</th><th className="px-4 py-2.5 text-right font-semibold">Total price</th></tr>
+                </thead>
+                <tbody>
+                  {ALIGNMENT_PRICES.map(([label, price]) => (
+                    <tr key={label} className={label.includes("most common") ? "bg-brand-50 font-semibold text-ink-900" : "odd:bg-white even:bg-slate-50 text-ink-700"}>
+                      <td className="px-4 py-2.5">{label}</td>
+                      <td className="px-4 py-2.5 text-right">{price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </Reveal>
       </section>
