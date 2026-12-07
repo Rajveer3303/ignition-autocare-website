@@ -103,18 +103,18 @@ export default function WheelAlignmentPage() {
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Image
-              src="/images/garage/alignment-hunter-machine.jpg"
+              src="/images/garage/alignment-hunter-machine-v2.jpg"
               alt="Hunter Engineering wheel alignment system in the Ignition Autocare workshop, Castleford"
-              width={900}
-              height={1200}
+              width={716}
+              height={960}
               sizes="(min-width: 640px) 50vw, 100vw"
               className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
             />
             <Image
-              src="/images/garage/alignment-hunter-ramp.jpg"
+              src="/images/garage/alignment-hunter-ramp-v2.jpg"
               alt="Technician setting up a car on the wheel alignment ramp with the Hunter system at Ignition Autocare"
-              width={900}
-              height={1200}
+              width={716}
+              height={960}
               sizes="(min-width: 640px) 50vw, 100vw"
               className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
             />
