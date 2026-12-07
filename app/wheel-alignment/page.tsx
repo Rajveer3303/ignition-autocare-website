@@ -23,19 +23,6 @@ export const metadata: Metadata = {
     "4 wheel alignment on our Hunter computerised machine in Castleford. Alignment check £40, most cars need 4 adjustments (£115 in total). Clear prices, book online today.",
 };
 
-const ALIGNMENT_PRICES: [string, string][] = [
-  ["Alignment check only", "£40"],
-  ["2 adjustments", "£59"],
-  ["3 adjustments", "£75"],
-  ["4 adjustments (most common)", "£115"],
-  ["5 adjustments", "£135"],
-  ["6 adjustments", "£155"],
-  ["7 adjustments", "£170"],
-  ["8 adjustments", "£185"],
-  ["9 adjustments", "£200"],
-  ["10 adjustments", "£215"],
-];
-
 const BENEFITS = [
   { title: "Prevents Uneven Tyre Wear", text: "Keeps your tyres lasting longer and saves you money on replacements.", icon: <WheelIcon /> },
   { title: "Improves Steering & Handling", text: "Ensures smooth, stable, and precise control of your vehicle.", icon: <CarIcon /> },
@@ -133,29 +120,6 @@ export default function WheelAlignmentPage() {
             />
           </div>
 
-          {/* Price list */}
-          <div className="mt-8">
-            <h3 className="font-heading text-lg font-extrabold text-ink-900">Hunter wheel alignment prices</h3>
-            <p className="mt-1 text-sm text-ink-600">
-              The initial alignment check costs £40. If your car needs adjustments, the prices below include the
-              check. Most cars need just four adjustments, which costs £115 in total.
-            </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-ink-900/10 bg-white">
-              <table className="w-full text-sm">
-                <thead className="bg-ink-900 text-white">
-                  <tr><th className="px-4 py-2.5 text-left font-semibold">Service</th><th className="px-4 py-2.5 text-right font-semibold">Total price</th></tr>
-                </thead>
-                <tbody>
-                  {ALIGNMENT_PRICES.map(([label, price]) => (
-                    <tr key={label} className={label.includes("most common") ? "bg-brand-50 font-semibold text-ink-900" : "odd:bg-white even:bg-slate-50 text-ink-700"}>
-                      <td className="px-4 py-2.5">{label}</td>
-                      <td className="px-4 py-2.5 text-right">{price}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </Reveal>
       </section>
 
