@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Wheel Alignment & Tracking in Castleford | Ignition Autocare",
   description:
-    "Full wheel alignment & tracking in Castleford to improve tyre life, fuel economy and safety. Book your alignment online today.",
+    "Front wheel alignment from £59 and 4 wheel alignment on our Hunter computerised machine for £99, in Castleford. Better tyre life, handling and safety. Book online today.",
 };
 
 const BENEFITS = [
@@ -31,7 +31,8 @@ const BENEFITS = [
 ];
 
 const SERVICES = [
-  { title: "Full Wheel Alignment & Tracking", text: "Wheels set to manufacturer specification to ensure straight, stable steering.", icon: <WheelIcon /> },
+  { title: "Front Wheel Alignment · £59", text: "Front wheels (tracking) set to manufacturer specification for straight, stable steering and even tyre wear.", icon: <WheelIcon /> },
+  { title: "4 Wheel Alignment (Hunter) · £99", text: "All four wheels measured and adjusted on our Hunter computerised machine. Best for most modern cars, and after suspension work or new tyres.", icon: <GaugeIcon /> },
   { title: "Suspension Adjustment After Repairs", text: "Ensures correct geometry and alignment after suspension or steering work.", icon: <WrenchIcon /> },
 ];
 
@@ -48,6 +49,7 @@ const WHY = [
 ];
 
 const FAQS = [
+  { q: "What's the difference between front and 4 wheel alignment?", a: "A front wheel alignment sets the tracking on the front wheels only (£59). A 4 wheel alignment measures and adjusts the front and rear wheels together on our Hunter machine (£99), so all four wheels point the same way. Most modern cars have adjustable rear suspension, so a 4 wheel alignment gives the best result — we'll tell you which your car needs." },
   { q: "How do I know if my car needs wheel alignment?", a: "Common signs include your car pulling to one side, uneven or rapid tyre wear, a crooked steering wheel when driving straight, or vibration through the steering wheel." },
   { q: "How long does an alignment take?", a: "A typical alignment takes around 30–60 minutes, depending on your vehicle and whether suspension components need attention first." },
   { q: "Should I get an alignment after suspension repairs?", a: "Yes — suspension or steering work can change your vehicle's geometry. An alignment afterwards ensures everything is set back to exact manufacturer specifications." },
@@ -60,7 +62,7 @@ export default function WheelAlignmentPage() {
         price={{
           label: "Wheel alignment",
           amount: "from £59",
-          note: "Full wheel alignment and tracking.",
+          note: "Front wheel alignment £59 · 4 wheel alignment on our Hunter machine £99.",
         }}
         title="Wheel Alignment & Tracking in Castleford"
         intro="At Ignition Autocare in Castleford, we provide precise wheel alignment and tracking to improve handling, safety, and tyre life. Our experts use advanced equipment to align your wheels to exact manufacturer standards."
@@ -70,6 +72,54 @@ export default function WheelAlignmentPage() {
         imageAlt="Car on the alignment ramp with wheel alignment clamps fitted at Ignition Autocare"
         imagePosition="25% center"
       />
+
+      {/* Our equipment — photos of the Hunter alignment system in the workshop */}
+      <section className="container-site pt-10 sm:pt-16">
+        <Reveal className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-900/5 bg-slate-50 p-5 sm:p-8">
+          <div className="max-w-3xl">
+            <p className="section-eyebrow">Our Equipment</p>
+            <h2 className="font-heading text-xl font-extrabold text-ink-900 sm:text-2xl">
+              Hunter computerised 4 wheel alignment
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
+              We&apos;ve invested in a Hunter Engineering alignment system — made in the USA by one of
+              the best-known names in wheel alignment, and the kind of equipment you&apos;ll find in
+              main dealer workshops. It sits on its own dedicated alignment ramp in our Castleford
+              workshop.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
+              High-resolution cameras on the Hunter tower read targets clamped to all four wheels. In
+              a few minutes it measures every angle that matters — toe, camber and caster, front and
+              rear — and compares them with your car&apos;s exact manufacturer specification. The
+              readings are shown live on screen while our technician makes each adjustment, so nothing
+              is guesswork.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
+              You get a before-and-after printout showing what was out and what we corrected. Choose a{" "}
+              <span className="font-semibold text-ink-900">front wheel alignment for £59</span> or a full{" "}
+              <span className="font-semibold text-ink-900">4 wheel alignment on the Hunter for £99</span>.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Image
+              src="/images/garage/alignment-hunter-machine.jpg"
+              alt="Hunter Engineering wheel alignment system in the Ignition Autocare workshop, Castleford"
+              width={900}
+              height={1200}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
+            />
+            <Image
+              src="/images/garage/alignment-hunter-ramp.jpg"
+              alt="Technician setting up a car on the wheel alignment ramp with the Hunter system at Ignition Autocare"
+              width={900}
+              height={1200}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
+            />
+          </div>
+        </Reveal>
+      </section>
 
       <section className="container-site py-10 sm:py-16">
         <SectionHeader
@@ -93,42 +143,6 @@ export default function WheelAlignmentPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Our equipment — photos of the Hunter alignment system in the workshop */}
-      <section className="container-site py-10 sm:py-16">
-        <Reveal className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-ink-900/5 bg-slate-50 p-5 sm:p-8">
-          <div className="max-w-3xl">
-            <p className="section-eyebrow">Our Equipment</p>
-            <h3 className="font-heading text-xl font-extrabold text-ink-900 sm:text-2xl">
-              Hunter computerised wheel alignment
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
-              Your car is aligned on our Hunter Engineering alignment system, set up on its own
-              dedicated alignment ramp. Cameras read targets clamped to each wheel, so the angles are
-              measured precisely and shown live on screen while our technician adjusts them to your
-              car&apos;s manufacturer specification.
-            </p>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Image
-              src="/images/garage/alignment-hunter-machine.jpg"
-              alt="Hunter Engineering wheel alignment system in the Ignition Autocare workshop, Castleford"
-              width={900}
-              height={1200}
-              sizes="(min-width: 640px) 50vw, 100vw"
-              className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
-            />
-            <Image
-              src="/images/garage/alignment-hunter-ramp.jpg"
-              alt="Technician setting up a car on the wheel alignment ramp with the Hunter system at Ignition Autocare"
-              width={900}
-              height={1200}
-              sizes="(min-width: 640px) 50vw, 100vw"
-              className="h-full max-h-[520px] w-full rounded-2xl object-cover shadow-card"
-            />
-          </div>
-        </Reveal>
       </section>
 
       <TrustedGarage text="Fast service, trusted mechanics, and affordable prices — enter your registration for an instant wheel alignment quote." />
