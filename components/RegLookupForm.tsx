@@ -92,7 +92,7 @@ export default function RegLookupForm({
             }}
             aria-invalid={!!error}
             aria-describedby={error ? errorId : undefined}
-            className="min-w-0 flex-1 bg-transparent py-3.5 text-center font-plate text-2xl font-bold uppercase tracking-[0.15em] text-ink-900 placeholder:font-sans placeholder:font-extrabold placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-900 focus:outline-none sm:text-3xl"
+            className="min-w-0 flex-1 bg-transparent py-3.5 text-center font-plate text-xl min-[375px]:text-2xl font-bold uppercase tracking-[0.15em] text-ink-900 placeholder:font-sans placeholder:font-extrabold placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-900 focus:outline-none sm:text-3xl"
           />
         </div>
         {error && (
@@ -103,7 +103,7 @@ export default function RegLookupForm({
         <button
           type="submit"
           disabled={loading}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-xl font-bold text-white shadow-md transition hover:bg-brand-700 disabled:opacity-70 sm:text-2xl"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3.5 text-lg font-bold text-white min-[375px]:text-xl shadow-md transition hover:bg-brand-700 disabled:opacity-70 sm:text-2xl"
         >
           {loading ? "Loading…" : <>View prices &amp; book <span aria-hidden="true">→</span></>}
         </button>

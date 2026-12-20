@@ -34,28 +34,28 @@ function Rating({ center = false }: { center?: boolean }) {
       className={`flex items-center gap-x-1.5 whitespace-nowrap text-ink-900 sm:gap-x-2 ${center ? "justify-center" : ""}`}
       aria-label={`Rated ${REVIEW_STATS.rating} out of 5 from ${REVIEW_STATS.count} Google reviews`}
     >
-      <GoogleIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+      <GoogleIcon className="h-4 w-4 shrink-0 min-[375px]:h-5 min-[375px]:w-5 sm:h-6 sm:w-6" />
       <span className="flex text-amber-400">
         {[...Array(5)].map((_, i) => (
-          <StarIcon key={i} className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+          <StarIcon key={i} className="h-[15px] w-[15px] min-[375px]:h-[18px] min-[375px]:w-[18px] sm:h-5 sm:w-5" />
         ))}
       </span>
-      <span className="text-[15px] font-semibold sm:text-base">{REVIEW_STATS.rating}</span>
+      <span className="text-[13px] font-semibold min-[375px]:text-[15px] sm:text-base">{REVIEW_STATS.rating}</span>
       <span aria-hidden="true" className="text-ink-400">•</span>
-      <span className="text-[15px] sm:text-base">{REVIEW_STATS.count} Google reviews</span>
+      <span className="text-[13px] min-[375px]:text-[15px] sm:text-base">{REVIEW_STATS.count} Google reviews</span>
     </a>
   );
 }
 
 function Prices({ center = false }: { center?: boolean }) {
   return (
-    <div className={`flex items-center gap-3 whitespace-nowrap text-ink-900 sm:gap-6 ${center ? "justify-center" : ""}`}>
-      <p className="text-[1.1rem] sm:text-2xl">
-        MOT <span className="ml-1 text-[1.65rem] font-extrabold sm:text-4xl">£40</span>
+    <div className={`flex items-center gap-2 whitespace-nowrap text-ink-900 min-[375px]:gap-3 sm:gap-6 ${center ? "justify-center" : ""}`}>
+      <p className="text-[0.95rem] min-[375px]:text-[1.1rem] sm:text-2xl">
+        MOT <span className="ml-1 text-[1.35rem] font-extrabold min-[375px]:text-[1.65rem] sm:text-4xl">£40</span>
       </p>
       <span aria-hidden="true" className="h-8 w-px bg-ink-200" />
-      <p className="text-[1.1rem] sm:text-2xl">
-        Servicing from <span className="ml-1 text-[1.65rem] font-extrabold sm:text-4xl">£129</span>
+      <p className="text-[0.95rem] min-[375px]:text-[1.1rem] sm:text-2xl">
+        Servicing from <span className="ml-1 text-[1.35rem] font-extrabold min-[375px]:text-[1.65rem] sm:text-4xl">£129</span>
       </p>
     </div>
   );
@@ -122,7 +122,7 @@ export default function HomeHero() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/20 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-8">
             <Reveal immediate>
-              <h1 className="whitespace-nowrap text-[1.7rem] font-extrabold leading-tight text-white sm:text-4xl">
+              <h1 className="whitespace-nowrap text-[1.45rem] font-extrabold min-[375px]:text-[1.7rem] leading-tight text-white sm:text-4xl">
                 MOT, Servicing &amp; Tyres
                 <span className="sr-only"> in </span>
                 <span className="mt-1 flex items-center gap-2 text-lg font-medium sm:text-xl">
