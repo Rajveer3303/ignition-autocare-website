@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SITE, whatsappHref } from "@/lib/site";
 
 const WA_HREF = whatsappHref(
@@ -6,14 +8,43 @@ const WA_HREF = whatsappHref(
 );
 
 export default function FloatingButtons() {
+  const pathname = usePathname();
+  // Hidden while any [data-hide-floating] section is on screen (the homepage hero,
+  // which has its own Call / WhatsApp bar). They appear once you scroll past it.
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll("[data-hide-floating]"));
+    if (!targets.length || typeof IntersectionObserver === "undefined") {
+      setHidden(false);
+      return;
+    }
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setHidden(visible.size > 0);
+    });
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, [pathname]);
+
   return (
-    <div className="fixed bottom-6 right-4 z-50 flex flex-col items-center gap-3">
+    <div
+      aria-hidden={hidden || undefined}
+      className={`fixed bottom-6 right-4 z-50 flex flex-col items-center gap-3 transition-all duration-300 ${
+        hidden ? "pointer-events-none translate-y-4 opacity-0" : "opacity-100"
+      }`}
+    >
       {/* WhatsApp button — green */}
       <a
         href={WA_HREF}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
+        tabIndex={hidden ? -1 : undefined}
         className="flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110 active:scale-95"
         style={{ backgroundColor: "#25D366" }}
       >
@@ -26,6 +57,7 @@ export default function FloatingButtons() {
       <a
         href={SITE.phoneHref}
         aria-label="Call Ignition Autocare"
+        tabIndex={hidden ? -1 : undefined}
         className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 shadow-lg transition-transform hover:scale-110 active:scale-95"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="white">

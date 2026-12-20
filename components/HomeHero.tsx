@@ -116,8 +116,11 @@ export default function HomeHero() {
   return (
     <>
       {/* Phone / tablet */}
-      <section className="bg-white lg:hidden">
-        <div className="relative h-72 w-full overflow-hidden sm:h-96">
+      {/* Fills exactly one screen under the fixed 80px header, down to the Call / WhatsApp bar.
+          The photo takes whatever height is left. data-hide-floating: the corner
+          WhatsApp/Call buttons stay hidden while this is on screen. */}
+      <section data-hide-floating className="flex h-[calc(100svh-5rem)] min-h-[540px] flex-col bg-white lg:hidden">
+        <div className="relative min-h-[150px] w-full flex-1 overflow-hidden">
           <HeroMedia />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/20 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-8">
@@ -134,7 +137,7 @@ export default function HomeHero() {
           </div>
         </div>
 
-        <div className="container-site space-y-4 py-5">
+        <div className="container-site shrink-0 space-y-3 py-3">
           <Reveal immediate delay={0.05}>
             <Rating center />
           </Reveal>
@@ -143,17 +146,19 @@ export default function HomeHero() {
           </Reveal>
           <Reveal immediate delay={0.15}>
             <RegLookupForm variant="hero" />
-            <p className="mt-2 text-center text-sm font-medium text-ink-900">No upfront payment</p>
+            <p className="mt-1.5 text-center text-sm font-medium text-ink-900">No upfront payment</p>
           </Reveal>
           <Reveal immediate delay={0.2}>
             <Perks />
           </Reveal>
         </div>
-        <ContactBar />
+        <div className="shrink-0">
+          <ContactBar />
+        </div>
       </section>
 
       {/* Desktop */}
-      <section className="hidden bg-white lg:block">
+      <section data-hide-floating className="hidden bg-white lg:block">
         <div className="container-site grid grid-cols-2 items-center gap-12 py-10">
           <div className="space-y-6">
             <Reveal immediate>
