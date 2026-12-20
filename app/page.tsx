@@ -5,7 +5,7 @@ import AnimatedCounter from "@/components/AnimatedCounter";
 import CTASection from "@/components/CTASection";
 import FAQAccordion from "@/components/FAQAccordion";
 import FeatureCard from "@/components/FeatureCard";
-import HeroMedia from "@/components/HeroMedia";
+import HomeHero from "@/components/HomeHero";
 import ProcessSteps from "@/components/ProcessSteps";
 import RegLookupForm from "@/components/RegLookupForm";
 import Reveal from "@/components/Reveal";
@@ -165,162 +165,12 @@ const HERO_OFFERS = [
 ];
 
 export default function HomePage() {
-  // Desktop hero only. The heading steps down a size on short laptop screens
-  // (under 720px of browser height) so the booking form stays above the fold.
-  // The mobile hero holds the page's one <h1> (SEO tools flag two); this keeps
-  // heading semantics for screen readers on desktop, where that one is hidden.
-  const heroHeading = (
-    <Reveal immediate delay={0.1}>
-      <p
-        role="heading"
-        aria-level={1}
-        className="mt-5 text-5xl font-extrabold leading-[1.1] tracking-tight text-ink-900 [@media(min-height:720px)]:text-6xl"
-      >
-        Trusted Car Garage in{" "}
-        <span className="text-brand-600">Castleford</span>
-        <br />
-        for Car Repairs
-      </p>
-      <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-500">
-        MOTs, servicing and repairs in Castleford. We also do brakes, tyres and wheel
-        alignment, at honest prices.
-      </p>
-    </Reveal>
-  );
-
   return (
     <>
-      {/* Hero (mobile) */}
-      <section className="relative overflow-hidden bg-ink-900 lg:hidden">
-        <div className="relative h-60 w-full">
-          <HeroMedia />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-ink-900/10" />
-          <div className="absolute inset-x-0 bottom-0 px-4 pb-7">
-            <Reveal immediate>
-              <h1 className="text-2xl font-extrabold leading-tight text-white">
-                Your <span className="text-brand-500">Trusted</span> Car Garage in Castleford for
-                MOT, Tyres &amp; Servicing
-              </h1>
-              <p className="mt-1 text-xs leading-snug text-white/70">
-                Quality care for your car. Honest service you can trust.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-
-        <div className="container-site space-y-2 py-2">
-          {/* Google reviews — shared component, adjacent to the booking bar */}
-          <Reveal immediate delay={0.05}>
-            <ReviewStrip variant="dark" />
-          </Reveal>
-
-          {/* Booking bar */}
-          <Reveal immediate delay={0.1}>
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5">
-              <p className="text-center text-[11px] font-bold uppercase tracking-widest text-brand-500">
-                Book Online for an Instant Price
-              </p>
-              <div className="mt-2">
-                <RegLookupForm compact />
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Feature icon row */}
-          <Reveal immediate delay={0.15}>
-            <div className="grid grid-cols-4 gap-1.5 text-center">
-              {FEATURE_CARDS.map((c) => (
-                <div key={c.title} className="flex flex-col items-center">
-                  <span className="mb-1 text-brand-500 [&>svg]:h-5 [&>svg]:w-5">{c.icon}</span>
-                  <h3 className="text-[10px] font-bold uppercase leading-tight text-white">{c.title}</h3>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Hero (desktop) */}
-      <section className="relative hidden overflow-hidden bg-white lg:block">
-        <div
-          aria-hidden="true"
-          className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-100 blur-3xl"
-        />
-        {/*
-          Desktop only (the phone hero above is separate). Spacing is kept tight and
-          the booking form sits directly under the heading, so it is visible without
-          scrolling on a typical laptop screen (~750px of browser height).
-        */}
-        <div className="container-site relative grid grid-cols-2 items-center gap-x-12 gap-y-10 pb-12 pt-6">
-          <div>
-            <Reveal immediate>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="section-eyebrow">Book Online for an Instant Price</span>
-                <div className="flex items-center gap-2 rounded-full border border-ink-900/5 bg-white px-3 py-1.5 shadow-card sm:px-4 sm:py-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-white sm:h-8 sm:w-8">
-                    <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 sm:h-5 sm:w-5">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  </span>
-                  <span className="text-lg font-extrabold text-ink-900 sm:text-xl">
-                    {REVIEW_STATS.rating}
-                  </span>
-                  <div className="flex text-amber-400">
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 sm:h-4 sm:w-4">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="text-xs font-semibold text-ink-500">{REVIEW_STATS.label}</span>
-                </div>
-              </div>
-            </Reveal>
-
-            {heroHeading}
-
-            {/* Booking bar */}
-            <Reveal immediate delay={0.15}>
-              <div className="mt-5 rounded-3xl bg-ink-900 px-6 py-4 shadow-xl">
-                <p className="mb-2 text-sm font-bold uppercase tracking-widest text-white">
-                  Book Quickly and Easily
-                </p>
-                <RegLookupForm compact />
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Hero media */}
-          <Reveal immediate delay={0.2}>
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-card-hover">
-              <HeroMedia />
-            </div>
-          </Reveal>
-
-          {/* Feature row */}
-          <Reveal immediate delay={0.1} className="col-span-2">
-            <div className="grid grid-cols-2 gap-3 rounded-3xl border border-ink-900/5 bg-white p-4 shadow-card sm:gap-6 sm:p-5 lg:grid-cols-4 lg:gap-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
-              {FEATURE_CARDS.map((c) => (
-                <div key={c.title} className="flex flex-col items-center text-center sm:items-start sm:text-left">
-                  <span className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 [&>svg]:h-4 [&>svg]:w-4 sm:mb-3 sm:h-12 sm:w-12 sm:[&>svg]:h-6 sm:[&>svg]:w-6">
-                    {c.icon}
-                  </span>
-                  <h3 className="text-[11px] font-bold uppercase leading-tight tracking-wider text-ink-900 sm:text-xs">
-                    {c.title}
-                  </h3>
-                  <p className="mt-1 text-[11px] leading-snug text-ink-500 sm:text-xs">{c.text}</p>
-                </div>
-              ))}
-            </div>
-            {/* Quote only — the hero eyebrow above already shows the 4.9 aggregate.
-                Sits on the white section background, so the light variant. */}
-            <ReviewStrip showAggregate={false} className="mt-6" />
-          </Reveal>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Tagline */}
-      <div className="container-site">
+      <div className="container-site pt-8">
         <Reveal>
           <div className="flex items-center gap-4">
             <div className="h-px flex-1 bg-ink-200" />

@@ -16,9 +16,12 @@ const UK_REG_PATTERN = /^[A-Z0-9]{2,4}\s?[A-Z0-9]{2,4}$/i;
 export default function RegLookupForm({
   compact = false,
   service,
+  variant = "default",
 }: {
   compact?: boolean;
   service?: string;
+  /** "hero": homepage hero style (big plate box, full-width red button underneath). Same booking logic. */
+  variant?: "default" | "hero";
 }) {
   const [reg, setReg] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +52,63 @@ export default function RegLookupForm({
     const params = new URLSearchParams({ vrm: value });
     if (service) params.set("service", service);
     window.location.href = decorateBookingUrl(`${BOOKING_BASE}?${params.toString()}`);
+  }
+
+  if (variant === "hero") {
+    return (
+      <form onSubmit={handleSubmit} noValidate className="w-full">
+        <label htmlFor={inputId} className="sr-only">
+          Enter your reg
+        </label>
+        <div className="flex overflow-hidden rounded-xl border-2 border-ink-900/80 bg-yellow-300 focus-within:ring-2 focus-within:ring-brand-300">
+          <span
+            aria-hidden="true"
+            className="flex w-12 shrink-0 flex-col items-center justify-center gap-0.5 bg-blue-700 text-[11px] font-bold leading-none text-white sm:w-14 sm:text-xs"
+          >
+            <svg viewBox="0 0 60 30" className="h-3 w-5 sm:h-3.5 sm:w-6" aria-hidden="true">
+              <clipPath id={`${uid}-uk`}><path d="M0,0 v30 h60 v-30 z" /></clipPath>
+              <g clipPath={`url(#${uid}-uk)`}>
+                <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" strokeWidth="4" />
+                <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+                <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
+              </g>
+            </svg>
+            UK
+          </span>
+          <input
+            id={inputId}
+            type="text"
+            inputMode="text"
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={9}
+            placeholder="Enter your reg"
+            value={reg}
+            onChange={(e) => {
+              setReg(e.target.value.toUpperCase());
+              if (error) setError(null);
+            }}
+            aria-invalid={!!error}
+            aria-describedby={error ? errorId : undefined}
+            className="min-w-0 flex-1 bg-transparent py-3.5 text-center font-plate text-2xl font-bold uppercase tracking-[0.15em] text-ink-900 placeholder:font-sans placeholder:font-extrabold placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-900 focus:outline-none sm:text-3xl"
+          />
+        </div>
+        {error && (
+          <p id={errorId} role="alert" className="mt-2 text-sm font-medium text-red-600">
+            {error}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={loading}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-xl font-bold text-white shadow-md transition hover:bg-brand-700 disabled:opacity-70 sm:text-2xl"
+        >
+          {loading ? "Loading…" : <>View prices &amp; book <span aria-hidden="true">→</span></>}
+        </button>
+      </form>
+    );
   }
 
   return (
