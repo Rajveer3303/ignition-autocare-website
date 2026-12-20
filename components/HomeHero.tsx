@@ -125,11 +125,11 @@ export default function HomeHero() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/20 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-8">
             <Reveal immediate>
-              <h1 className="whitespace-nowrap text-[1.45rem] font-extrabold min-[375px]:text-[1.7rem] leading-tight text-white sm:text-4xl">
+              <h1 className="whitespace-nowrap text-[1.3rem] font-extrabold leading-tight text-white min-[375px]:text-[1.5rem] sm:text-3xl">
                 MOT, Servicing &amp; Tyres
                 <span className="sr-only"> in </span>
-                <span className="mt-1 flex items-center gap-2 text-lg font-medium sm:text-xl">
-                  <span className="shrink-0 [&>svg]:h-5 [&>svg]:w-5"><PinIcon /></span>
+                <span className="mt-0.5 flex items-center gap-1.5 text-[0.95rem] font-medium min-[375px]:text-base sm:text-lg">
+                  <span className="shrink-0 [&>svg]:h-4 [&>svg]:w-4"><PinIcon /></span>
                   Castleford, West Yorkshire
                 </span>
               </h1>
