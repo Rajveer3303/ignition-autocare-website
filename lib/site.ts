@@ -99,6 +99,8 @@ export const NAV_LINKS = [
   { label: "Blog", href: "/blog", mobileOnly: true },
   { label: "About Us", href: "/about" },
   { label: "Meet the Team", href: "/meet-the-team", mobileOnly: true },
+  { label: "Our New Workshop", href: "/new-workshop", mobileOnly: true },
+  { label: "Jobs", href: "/careers", mobileOnly: true },
   { label: "Contact Us", href: "/contact-us" },
 ];
 
@@ -117,6 +119,8 @@ export const QUICK_LINKS = [
   { label: "Courtesy Cars", href: "/courtesy-cars" },
   { label: "Payment Options", href: "/payment-finance" },
   { label: "Bosch Approved Garage", href: "/bosch-approved" },
+  { label: "Our New Workshop", href: "/new-workshop" },
+  { label: "Jobs", href: "/careers" },
 ];
 
 export const HOME_FAQS = [

@@ -35,6 +35,8 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/video-health-check", priority: 0.6, changeFrequency: "monthly" },
   { path: "/courtesy-cars", priority: 0.6, changeFrequency: "monthly" },
   { path: "/fleet", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/new-workshop", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/careers", priority: 0.5, changeFrequency: "monthly" },
 
   // Informational
   { path: "/reviews", priority: 0.6, changeFrequency: "weekly" },
