@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Wheel Alignment & Tracking in Castleford | Ignition Autocare",
   description:
-    "4 wheel alignment on our Hunter computerised machine in Castleford. Alignment check £40, most cars need 4 adjustments (£115 in total). Clear prices, book online today.",
+    "Wheel alignment on our Hunter HawkEye Elite system in Castleford. Alignment check £40, most cars need 4 adjustments (£115 in total). Clear prices, book online today.",
 };
 
 const BENEFITS = [
@@ -31,7 +31,7 @@ const BENEFITS = [
 ];
 
 const SERVICES = [
-  { title: "4 Wheel Alignment (Hunter)", text: "All four wheels measured and adjusted on our Hunter computerised machine to your car's manufacturer specification. From £40 — most cars £115.", icon: <WheelIcon /> },
+  { title: "Hunter Wheel Alignment", text: "Measured and adjusted on our Hunter HawkEye Elite system to your car's manufacturer specification. From £40 — most cars £115.", icon: <WheelIcon /> },
   { title: "After New Tyres", text: "New tyres wear out fast if the alignment is out. A check after fitting protects your investment.", icon: <GaugeIcon /> },
   { title: "Suspension Adjustment After Repairs", text: "Ensures correct geometry and alignment after suspension or steering work.", icon: <WrenchIcon /> },
 ];
@@ -62,7 +62,7 @@ export default function WheelAlignmentPage() {
         price={{
           label: "Wheel alignment",
           amount: "from £40",
-          note: "4 wheel alignment on our Hunter machine. Check £40 · most cars need 4 adjustments (£115).",
+          note: "Using our Hunter HawkEye Elite precision alignment system. The £40 check is included in all adjustment prices.",
         }}
         title="Wheel Alignment & Tracking in Castleford"
         intro="At Ignition Autocare in Castleford, we provide precise wheel alignment and tracking to improve handling, safety, and tyre life. Our experts use advanced equipment to align your wheels to exact manufacturer standards."
@@ -79,7 +79,7 @@ export default function WheelAlignmentPage() {
           <div className="max-w-3xl">
             <p className="section-eyebrow">Our Equipment</p>
             <h2 className="font-heading text-xl font-extrabold text-ink-900 sm:text-2xl">
-              Hunter computerised 4 wheel alignment
+              Hunter computerised wheel alignment
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
               We&apos;ve invested in a Hunter Engineering alignment system — made in the USA by one of
