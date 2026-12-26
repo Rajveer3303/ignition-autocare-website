@@ -68,7 +68,11 @@ export default function CookiePolicyPage() {
         and <span className="font-mono text-xs">_gcl_aw</span> (up to 90 days) to recognise that you arrived
         from one of our adverts, and the <strong>Meta Pixel</strong> sets{" "}
         <span className="font-mono text-xs">_fbp</span> (up to 90 days). When you move to our booking system,
-        a reference to the advert you clicked is passed along so a booking can be matched to it.
+        a reference to the advert you clicked is passed along so a booking can be matched to it. If you
+        accept cookies there too, <strong>OpenAI</strong> sets{" "}
+        <span className="font-mono text-xs">__oppref</span> (30 days) and{" "}
+        <span className="font-mono text-xs">__obref</span> (up to 1 year) when a booking is confirmed, to
+        measure our adverts in ChatGPT.
       </p>
 
       <h2>Other services</h2>

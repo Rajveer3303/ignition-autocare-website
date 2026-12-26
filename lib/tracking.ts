@@ -10,6 +10,7 @@ const STORE_KEY = "ia_ad_params";
 
 const AD_PARAMS = [
   "gclid", "gbraid", "wbraid",
+  "oppref",   // ChatGPT ad click id
   "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
   "campaignid", "adgroupid", "keyword", "matchtype", "device",
 ];
