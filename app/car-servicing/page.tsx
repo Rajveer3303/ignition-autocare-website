@@ -129,7 +129,7 @@ export default function CarServicingPage() {
         price={{
           label: "Full Service",
           amount: "from £136.37",
-          note: "Interim from £107.57 · Major from £207.65. Exact price for your car with your reg.",
+          note: "Interim £107.57 up to 1.2 litre, £129.60 up to 2.0 litre · Major from £207.65. Exact price for your car with your reg.",
         }}
         title="Car Servicing in Castleford"
         intro="Ignition Autocare provides Interim, Full, and Major car servicing for all makes and models. Bosch-approved workshop. Free video health check with every service. 12-month guarantee on parts fitted. A genuine alternative to dealership servicing — without the dealership price."
@@ -268,7 +268,7 @@ export default function CarServicingPage() {
           <Link href="/blog/how-much-does-a-car-service-cost" className="font-semibold text-brand-600 hover:underline">
             How much does a car service cost?
           </Link>{" "}
-          An interim service starts from £107.57, a full service from £136.37
+          An interim service is £107.57 for engines up to 1.2 litres and £129.60 up to 2.0 litres. A full service starts from £136.37
           and a major service from £207.65. Enter your reg on our{" "}
           <Link href="/book" className="font-semibold text-brand-600 hover:underline">booking page</Link> for the
           exact price for your car, with no hidden extras. Not sure which one you need? Read our guide to{" "}
