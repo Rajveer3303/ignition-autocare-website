@@ -67,7 +67,7 @@ export default function CookieConsent() {
       <div className="container-site flex flex-col items-start gap-4 py-4 sm:flex-row sm:items-center">
         <p className="flex-1 text-sm text-ink-600">
           We use essential cookies to make this site work. With your permission we&apos;d also like to
-          use Google and Meta cookies to measure our adverts and how the site is used. See our{" "}
+          use Google, Microsoft and Meta cookies to measure our adverts and how the site is used. See our{" "}
           <Link href="/cookie-policy" className="font-semibold text-brand-600 underline">Cookie Policy</Link>.
         </p>
         <div className="flex w-full gap-2 sm:w-auto">

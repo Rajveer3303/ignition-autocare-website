@@ -78,3 +78,13 @@ export function decorateBookingUrl(url: string): string {
     return url;
   }
 }
+
+export function pushEvent(event: string, params: Record<string, string | number | boolean> = {}) {
+  try {
+    const w = window as Window & { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event, ...params });
+  } catch {
+    return;
+  }
+}

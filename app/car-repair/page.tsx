@@ -22,13 +22,15 @@ export const metadata: Metadata = {
     "Car repairs in Castleford for all makes and models, from minor faults to major engine work. Fast, high-quality repairs at fair prices. Book online today.",
 };
 
+const BOOK_DIAGNOSIS = { href: "#book", linkLabel: "Book a £50 diagnosis" };
+
 const REPAIR_SERVICES = [
-  { title: "Engine Diagnostics & Repairs", text: "Advanced diagnostics to pinpoint and fix engine faults fast.", icon: <GaugeIcon /> },
-  { title: "Transmission & Clutch Repairs", text: "Smooth gear changes restored with expert transmission work.", icon: <WrenchIcon /> },
-  { title: "Suspension & Steering Fixes", text: "Precise handling and a comfortable ride, restored.", icon: <WheelIcon /> },
-  { title: "Electrical & Wiring Repairs", text: "Faults traced and fixed across all vehicle electrical systems.", icon: <ShieldCheckIcon /> },
-  { title: "Exhaust & Emissions Repairs", text: "Keep your car quiet, clean, and emissions-compliant.", icon: <CarIcon /> },
-  { title: "Brakes & Safety Systems", text: "Pads, discs, and hydraulic systems repaired to keep you safe.", icon: <DiscIcon /> },
+  { title: "Engine Diagnostics & Repairs", text: "Advanced diagnostics to pinpoint and fix engine faults fast.", icon: <GaugeIcon />, href: "/diagnostics" },
+  { title: "Transmission & Clutch Repairs", text: "Smooth gear changes restored with expert transmission work.", icon: <WrenchIcon />, ...BOOK_DIAGNOSIS },
+  { title: "Suspension & Steering Fixes", text: "Precise handling and a comfortable ride, restored.", icon: <WheelIcon />, ...BOOK_DIAGNOSIS },
+  { title: "Electrical & Wiring Repairs", text: "Faults traced and fixed across all vehicle electrical systems.", icon: <ShieldCheckIcon />, ...BOOK_DIAGNOSIS },
+  { title: "Exhaust & Emissions Repairs", text: "Keep your car quiet, clean, and emissions-compliant.", icon: <CarIcon />, ...BOOK_DIAGNOSIS },
+  { title: "Brakes & Safety Systems", text: "Pads, discs, and hydraulic systems repaired to keep you safe.", icon: <DiscIcon />, href: "/brake-repairs" },
 ];
 
 const STEPS = [

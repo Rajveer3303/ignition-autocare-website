@@ -1,11 +1,10 @@
 "use client";
 
-import { useId, useState, FormEvent } from "react";
-import { decorateBookingUrl } from "@/lib/tracking";
+import { useEffect, useId, useRef, useState, FormEvent } from "react";
+import { cleanReg, isValidReg } from "@/lib/reg";
+import { decorateBookingUrl, pushEvent } from "@/lib/tracking";
 
 const BOOKING_BASE = "https://book.ignitionautocare.uk/garage";
-// Basic UK plate shape: two blocks of 2-4 alphanumerics, optional space.
-const UK_REG_PATTERN = /^[A-Z0-9]{2,4}\s?[A-Z0-9]{2,4}$/i;
 
 /**
  * Optional booking-app service slug. The /garage page reads ?service=, checks it
@@ -32,18 +31,36 @@ export default function RegLookupForm({
   const uid = useId();
   const inputId = `${uid}-reg`;
   const errorId = `${uid}-err`;
+  const started = useRef(false);
+  const eventInfo = { form_name: "reg_lookup", service: service ?? "none" };
+
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setLoading(false);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
+  function handleStart() {
+    if (started.current) return;
+    started.current = true;
+    pushEvent("form_start", eventInfo);
+  }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (loading) return;
 
-    const value = reg.trim().toUpperCase();
+    const value = cleanReg(reg);
     if (!value) {
       setError("Please enter your car registration.");
+      pushEvent("form_error", { ...eventInfo, error_type: "empty" });
       return;
     }
-    if (!UK_REG_PATTERN.test(value)) {
+    if (!isValidReg(value)) {
       setError("That doesn't look like a valid UK registration. Try e.g. AB12 CDE.");
+      pushEvent("form_error", { ...eventInfo, error_type: "invalid_format" });
       return;
     }
 
@@ -51,6 +68,8 @@ export default function RegLookupForm({
     setLoading(true);
     const params = new URLSearchParams({ vrm: value });
     if (service) params.set("service", service);
+    pushEvent("form_submit", eventInfo);
+    pushEvent("booking_redirect", eventInfo);
     window.location.href = decorateBookingUrl(`${BOOKING_BASE}?${params.toString()}`);
   }
 
@@ -83,9 +102,10 @@ export default function RegLookupForm({
             inputMode="text"
             autoComplete="off"
             spellCheck={false}
-            maxLength={9}
+            maxLength={12}
             placeholder="Enter your reg"
             value={reg}
+            onFocus={handleStart}
             onChange={(e) => {
               setReg(e.target.value.toUpperCase());
               if (error) setError(null);
@@ -135,9 +155,10 @@ export default function RegLookupForm({
             inputMode="text"
             autoComplete="off"
             spellCheck={false}
-            maxLength={9}
+            maxLength={12}
             placeholder="Enter Car Registration"
             value={reg}
+            onFocus={handleStart}
             onChange={(e) => {
               setReg(e.target.value.toUpperCase());
               if (error) setError(null);

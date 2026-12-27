@@ -8,6 +8,7 @@ import PageHero from "@/components/PageHero";
 import ProcessSteps from "@/components/ProcessSteps";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
+import ServiceLink from "@/components/ServiceLink";
 import {
   CarIcon,
   GaugeIcon,
@@ -238,13 +239,15 @@ export default function TownPage({ params }: { params: { town: string } }) {
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICE_LINKS.map((s, i) => (
               <Reveal key={s.href} delay={(i % 3) * 0.05}>
-                <Link
+                <ServiceLink
                   href={s.href}
+                  name={s.label}
+                  location="area_page"
                   className="flex items-center justify-between rounded-2xl border border-ink-900/5 bg-white px-5 py-4 font-semibold text-ink-900 shadow-sm transition-colors hover:border-brand-300 hover:text-brand-600"
                 >
                   {s.label}
                   <span aria-hidden="true" className="text-brand-600">→</span>
-                </Link>
+                </ServiceLink>
               </Reveal>
             ))}
           </div>

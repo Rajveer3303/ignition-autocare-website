@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS, SERVICE_LINKS, SITE } from "@/lib/site";
+import { pushEvent } from "@/lib/tracking";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -117,6 +118,7 @@ export default function Navbar() {
                     <Link
                       key={s.href}
                       href={s.href}
+                      onClick={() => pushEvent("service_click", { service_name: s.label, click_location: "menu", destination: s.href })}
                       className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors hover:bg-brand-50 hover:text-brand-600 ${
                         isActive(s.href) ? "text-brand-600" : "text-ink-700"
                       }`}
@@ -258,6 +260,7 @@ export default function Navbar() {
                         <Link
                           key={s.href}
                           href={s.href}
+                          onClick={() => pushEvent("service_click", { service_name: s.label, click_location: "menu", destination: s.href })}
                           className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink-500 hover:bg-brand-50 hover:text-brand-600"
                         >
                           {s.label}

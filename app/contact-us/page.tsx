@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     "Contact us for MOTs, servicing and car repairs in Castleford. Call 01977 807050, email Info@ignitionautocare.co.uk or visit us on Colorado Way.",
 };
 
+const MAP_URL = "https://maps.google.com/?q=Colorado+Way,+Castleford,+WF10+4FA";
+
 const CONTACT_CARDS = [
   {
     title: "Call Us",
@@ -29,7 +31,7 @@ const CONTACT_CARDS = [
   {
     title: "Visit Us",
     value: SITE.fullAddress,
-    href: "https://maps.google.com/?q=Colorado+Way,+Castleford,+WF10+4FA",
+    href: MAP_URL,
     icon: <PinIcon />,
   },
 ];
@@ -102,14 +104,24 @@ export default function ContactPage() {
       <section className="container-site py-10 sm:py-16">
         <SectionHeader eyebrow="How to Find Us" title="Where We Are" />
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
-          <Reveal className="overflow-hidden rounded-3xl shadow-card">
-            <Image
-              src="/images/garage/find-us-map.jpg"
-              alt="Aerial view showing how to find Ignition Autocare on Colorado Way, Castleford"
-              width={1200}
-              height={900}
-              className="w-full object-cover"
-            />
+          <Reveal className="overflow-hidden rounded-3xl bg-ink-900 shadow-card">
+            <a href={MAP_URL} target="_blank" rel="noopener noreferrer" aria-label="Open our location in Google Maps">
+              <Image
+                src="/images/garage/find-us-map-v2.jpg"
+                alt="Aerial view showing how to find Ignition Autocare on Colorado Way, Castleford"
+                width={1200}
+                height={960}
+                className="w-full object-cover"
+              />
+            </a>
+            <div className="flex flex-col gap-3 p-5 text-center font-semibold text-white">
+              <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="rounded-xl py-2 underline underline-offset-4">
+                {SITE.fullAddress}
+              </a>
+              <a href={SITE.phoneHref} className="rounded-xl bg-white/10 py-3 text-lg font-bold">
+                Call {SITE.phone}
+              </a>
+            </div>
           </Reveal>
           <Reveal delay={0.15}>
             <h2 className="font-heading text-2xl font-extrabold text-ink-900">
@@ -131,7 +143,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <a
-              href="https://maps.google.com/?q=Colorado+Way,+Castleford,+WF10+4FA"
+              href={MAP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary mt-6 inline-block px-6 py-3"

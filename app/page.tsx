@@ -15,6 +15,7 @@ import VideoHealthCheck from "@/components/VideoHealthCheck";
 import TeamStrip from "@/components/TeamStrip";
 import LocalArea from "@/components/LocalArea";
 import SectionHeader from "@/components/SectionHeader";
+import ServiceLink from "@/components/ServiceLink";
 import Testimonials from "@/components/Testimonials";
 import {
   CarIcon,
@@ -313,8 +314,10 @@ export default function HomePage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SOLUTIONS.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1} className="h-full">
-              <Link
+              <ServiceLink
                 href={s.href}
+                name={s.title}
+                location="home_card"
                 className="group flex h-full flex-col rounded-3xl border border-ink-900/5 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-card-hover"
               >
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
@@ -325,7 +328,7 @@ export default function HomePage() {
                 <span className="mt-4 text-sm font-bold text-brand-600 transition-transform duration-300 group-hover:translate-x-1">
                   Learn more →
                 </span>
-              </Link>
+              </ServiceLink>
             </Reveal>
           ))}
         </div>
@@ -350,7 +353,7 @@ export default function HomePage() {
         <div className="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
           {PRICING_PLANS.map((plan, i) => (
             <Reveal key={plan.name} delay={i * 0.12} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl border-2 border-ink-900/5 bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-card-hover">
+              <div className="flex h-full flex-col rounded-3xl border-2 border-ink-900/5 bg-white p-8 shadow-card">
                 <h3 className="text-xl font-extrabold uppercase tracking-wide text-ink-900">
                   {plan.name}
                 </h3>

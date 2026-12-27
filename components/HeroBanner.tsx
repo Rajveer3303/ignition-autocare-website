@@ -40,7 +40,7 @@ export default function HeroBanner({
   return (
     <div
       ref={ref}
-      className="relative h-56 w-full overflow-hidden bg-ink-900 sm:h-72 lg:h-[22rem]"
+      className="relative h-48 w-full overflow-hidden bg-ink-900 sm:h-72 lg:h-[22rem]"
     >
       <motion.div
         style={{

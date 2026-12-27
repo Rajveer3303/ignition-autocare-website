@@ -172,7 +172,7 @@ export default function CarServicingPage() {
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-bold text-ink-900">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{s.text}</p>
-                <div className="mt-4 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700">
+                <div className="mt-4 text-xs font-semibold text-ink-500">
                   {s.freq}
                 </div>
               </div>

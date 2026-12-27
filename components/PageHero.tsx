@@ -1,6 +1,6 @@
 import ContactButtons from "@/components/ContactButtons";
 import HeroBanner from "@/components/HeroBanner";
-import { HeroCallLink, HeroPriceBlock, type HeroPrice } from "@/components/HeroOffer";
+import { HeroCallLink, HeroMobileContact, HeroPriceBlock, TrustPoints, type HeroPrice } from "@/components/HeroOffer";
 import RegLookupForm from "@/components/RegLookupForm";
 import Reveal from "@/components/Reveal";
 import ReviewStrip from "@/components/ReviewStrip";
@@ -64,18 +64,23 @@ export default function PageHero({
       ) : (
         <>
           <RegLookupForm service={service} />
+          <HeroMobileContact />
           {price && <HeroCallLink />}
         </>
       )}
+      {price && <TrustPoints className="mt-4 grid sm:hidden" />}
       {/* Social proof sits directly against the reg lookup, above the fold */}
       <ReviewStrip className="mt-4" />
     </>
   );
 
   const card = showBooking ? (
-    <Reveal immediate delay={0.15} className="mt-8 max-w-xl rounded-3xl border border-ink-900/5 bg-white p-6 shadow-card">
-      {booking}
-    </Reveal>
+    <div id="book" className="relative order-first mb-8 max-w-xl scroll-mt-24 rounded-3xl target:ring-4 target:ring-brand-300 sm:order-none sm:mb-0 sm:mt-8">
+      <Reveal immediate delay={0.15} className="rounded-3xl border border-ink-900/5 bg-white p-5 shadow-card sm:p-6">
+        {booking}
+      </Reveal>
+      {!contactCta && <span data-hide-floating aria-hidden="true" className="pointer-events-none absolute inset-0 sm:hidden" />}
+    </div>
   ) : (
     <Reveal immediate delay={0.15} className="mt-8 max-w-xl">
       <ReviewStrip />
@@ -119,7 +124,7 @@ export default function PageHero({
           aria-hidden="true"
           className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-100/60 blur-3xl"
         />
-        <div className="container-site relative py-10 sm:py-14">
+        <div className="container-site relative flex flex-col py-6 sm:block sm:py-14">
           <Reveal immediate className="max-w-3xl">
             <p className="text-lg leading-relaxed text-ink-500">{intro}</p>
           </Reveal>

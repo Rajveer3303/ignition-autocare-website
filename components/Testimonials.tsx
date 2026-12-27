@@ -7,7 +7,7 @@ export default function Testimonials() {
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {TESTIMONIALS.slice(0, 6).map((t, i) => (
         <Reveal key={t.name} delay={(i % 3) * 0.1} className="h-full">
-          <figure className="flex h-full flex-col rounded-3xl border border-ink-900/5 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+          <figure className="flex h-full flex-col rounded-3xl border border-ink-900/5 bg-white p-7 shadow-card">
             <div className="flex gap-1 text-amber-400" aria-label="5 star Google review">
               {Array.from({ length: 5 }).map((_, s) => (
                 <StarIcon key={s} className="h-4 w-4" />

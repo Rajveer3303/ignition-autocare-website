@@ -13,7 +13,7 @@ const GA_ID = "TGFSBXHG6H";
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage title="Cookie Policy" updated="15 October 2026">
+    <LegalPage title="Cookie Policy" updated="27 December 2026">
       <p>
         This policy explains how {COMPANY.legalName} (trading as Ignition Autocare) uses cookies on
         ignitionautocare.co.uk. Cookies are small text files that a website saves on your device.
@@ -24,9 +24,10 @@ export default function CookiePolicyPage() {
         Our website only uses non-essential cookies if you choose <strong>Accept all</strong> in the
         cookie banner. Until then they are switched off (using Google Consent Mode). With your
         permission we use <strong>Google Analytics</strong> to see how many people visit and which
-        pages they view, and <strong>Google Ads</strong> and the <strong>Meta (Facebook) Pixel</strong>
+        pages they view, <strong>Microsoft Clarity</strong> to see how visitors use our pages (such as
+        taps, scrolling and recordings of visits, with what you type hidden), and <strong>Google Ads</strong> and the <strong>Meta (Facebook) Pixel</strong>
         to measure whether our adverts lead to bookings and enquiries. These are loaded through
-        Google Tag Manager. Google Analytics sets these cookies:
+        Google Tag Manager. Google Analytics and Microsoft Clarity set these cookies:
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[480px] border-collapse text-left text-sm">
@@ -50,6 +51,18 @@ export default function CookiePolicyPage() {
               <td className="py-2 pr-4">Google Analytics</td>
               <td className="py-2 pr-4">Keeps track of the current visit</td>
               <td className="py-2">2 years</td>
+            </tr>
+            <tr className="border-b border-ink-900/5">
+              <td className="py-2 pr-4 font-mono text-xs">_clck</td>
+              <td className="py-2 pr-4">Microsoft Clarity</td>
+              <td className="py-2 pr-4">Recognises the same browser on a later visit</td>
+              <td className="py-2">1 year</td>
+            </tr>
+            <tr className="border-b border-ink-900/5">
+              <td className="py-2 pr-4 font-mono text-xs">_clsk</td>
+              <td className="py-2 pr-4">Microsoft Clarity</td>
+              <td className="py-2 pr-4">Joins the pages of one visit together</td>
+              <td className="py-2">1 day</td>
             </tr>
           </tbody>
         </table>
