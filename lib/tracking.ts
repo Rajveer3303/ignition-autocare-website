@@ -25,13 +25,41 @@ export function captureAdParams() {
       if (v) found[k] = v.slice(0, 500);
     }
     if (Object.keys(found).length) sessionStorage.setItem(STORE_KEY, JSON.stringify(found));
+    captureOrigin(found);
   } catch { /* storage blocked — nothing to forward */ }
+}
+
+const REF_KEY = "ia_src_ref";
+const OWN_SITE = /(^|\.)ignitionautocare\.(co\.uk|uk)$/;
+
+/**
+ * Remembers which website sent this visitor (its name only, e.g. "google.com"),
+ * so a booking can say more than "came from our main site". Also adds 1 to
+ * today's anonymous visit total: no cookie, no visitor id.
+ */
+function captureOrigin(params: Record<string, string>) {
+  let host = "";
+  try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch { /* odd referrer */ }
+  if (OWN_SITE.test(host)) return;                        // moving around our own sites
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (nav && nav.type !== "navigate") return;             // reload or back button
+
+  try {
+    if (host || !sessionStorage.getItem(REF_KEY)) sessionStorage.setItem(REF_KEY, host || "none");
+  } catch { /* storage blocked */ }
+
+  navigator.sendBeacon?.(`https://${BOOKING_HOST}/api/track`, JSON.stringify({
+    kind: "visit",
+    google: Boolean(params.gclid || params.gbraid || params.wbraid), chatgpt: Boolean(params.oppref),
+    campaign: params.utm_source?.slice(0, 100), medium: params.utm_medium?.slice(0, 100), ref: host || undefined,
+  }));
 }
 
 function storedParams(): Record<string, string> {
   try {
     const raw = sessionStorage.getItem(STORE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const ref = sessionStorage.getItem(REF_KEY);
+    return { ...(raw ? JSON.parse(raw) : {}), ...(ref ? { src_ref: ref } : {}) };
   } catch {
     return {};
   }
