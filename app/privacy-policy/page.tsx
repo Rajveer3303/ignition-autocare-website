@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <h3>When you send us an enquiry</h3>
       <p>
-        Our fleet enquiry form asks for your company name, your name, phone number, fleet size and
+        Our fleet enquiry form asks for your company name, your name, phone number, email address, fleet size and
         a message. Our vehicle recovery form asks for your name, phone number, postcode, and
         optionally your registration and any notes.
       </p>

@@ -22,6 +22,13 @@ export default function FleetEnquiryForm() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget; // React nulls currentTarget after the await
+    const blank = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]"))
+      .find((field) => !field.value.trim());
+    if (blank) {
+      blank.value = "";
+      blank.reportValidity();
+      return;
+    }
     setStatus("sending");
     const body = new URLSearchParams();
     new FormData(form).forEach((v, k) => body.append(k, String(v)));
@@ -75,9 +82,13 @@ export default function FleetEnquiryForm() {
         <input id="fleet-phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" className={FIELD} />
       </div>
       <div>
+        <label htmlFor="fleet-email" className="block text-sm font-medium text-ink-700">Email Address</label>
+        <input id="fleet-email" name="email" type="email" inputMode="email" required autoComplete="email" className={FIELD} />
+      </div>
+      <div>
         <label htmlFor="fleet-size" className="block text-sm font-medium text-ink-700">Fleet Size (approximate)</label>
-        <select id="fleet-size" name="fleet_size" className={FIELD}>
-          <option value="">Select fleet size</option>
+        <select id="fleet-size" name="fleet_size" required defaultValue="" className={FIELD}>
+          <option value="" disabled>Select fleet size</option>
           <option value="2-5">2–5 vehicles</option>
           <option value="6-15">6–15 vehicles</option>
           <option value="16-30">16–30 vehicles</option>
@@ -85,10 +96,11 @@ export default function FleetEnquiryForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="fleet-message" className="block text-sm font-medium text-ink-700">What do you need? (optional)</label>
+        <label htmlFor="fleet-message" className="block text-sm font-medium text-ink-700">What do you need?</label>
         <textarea
           id="fleet-message"
           name="message"
+          required
           rows={3}
           placeholder="e.g. MOTs for a van fleet, regular servicing for company cars..."
           className={FIELD}
