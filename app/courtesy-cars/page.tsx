@@ -10,6 +10,7 @@ import TapToPlayVideo from "@/components/TapToPlayVideo";
 import TrustedGarage from "@/components/TrustedGarage";
 import { CarIcon, ShieldCheckIcon, GaugeIcon, WrenchIcon } from "@/components/Icons";
 import Link from "next/link";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Courtesy Cars in Castleford | Ignition Autocare",
@@ -74,7 +75,7 @@ export default function CourtesyCarsPage() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((b, i) => (
-            <FeatureCard key={b.title} {...b} delay={i * 0.1} />
+            <FeatureCard key={b.title} {...b} delay={i * 0.1} href={bookingUrl("full-service")} linkLabel="Book online" />
           ))}
         </div>
       </section>

@@ -19,6 +19,7 @@ import {
   WrenchIcon,
 } from "@/components/Icons";
 import { SITE } from "@/lib/site";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "MOT Failure Repairs in Castleford | Ignition Autocare",
@@ -82,7 +83,7 @@ export default function MOTFailureRepairsPage() {
         </p>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {COMMON_FAILS.map((c, i) => (
-            <FeatureCard key={c.title} {...c} delay={(i % 3) * 0.1} />
+            <FeatureCard key={c.title} {...c} delay={(i % 3) * 0.1} href={bookingUrl("general-repair-diagnostic")} linkLabel="Book a repair" />
           ))}
         </div>
       </section>
@@ -91,7 +92,7 @@ export default function MOTFailureRepairsPage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="How It Works" title="From Fail to Pass" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href={bookingUrl("general-repair-diagnostic")} />
           </div>
         </div>
       </section>
@@ -102,7 +103,7 @@ export default function MOTFailureRepairsPage() {
         <SectionHeader title="Why Get Your MOT Repairs Done With Us?" />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
-            <FeatureCard key={w.title} {...w} delay={i * 0.1} />
+            <FeatureCard key={w.title} {...w} delay={i * 0.1} href={bookingUrl("general-repair-diagnostic")} linkLabel="Book a repair" />
           ))}
         </div>
       </section>

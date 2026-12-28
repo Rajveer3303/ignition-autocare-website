@@ -20,6 +20,7 @@ import {
   WrenchIcon,
 } from "@/components/Icons";
 import { REVIEW_STATS } from "@/lib/site";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "MOT Testing in Castleford | Ignition Autocare",
@@ -213,7 +214,7 @@ export default function MOTPage() {
         </p>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {MOT_CHECKS.map((c, i) => (
-            <FeatureCard key={c.title} {...c} delay={(i % 4) * 0.1} />
+            <FeatureCard key={c.title} {...c} delay={(i % 4) * 0.1} href={bookingUrl("mot")} linkLabel="Book your MOT" />
           ))}
         </div>
       </section>
@@ -224,7 +225,7 @@ export default function MOTPage() {
           <SectionHeader eyebrow="Why It Matters" title="The Real Reasons Your MOT Is Important" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {BENEFITS.map((b, i) => (
-              <FeatureCard key={b.title} {...b} delay={i * 0.1} />
+              <FeatureCard key={b.title} {...b} delay={i * 0.1} href={bookingUrl("mot")} linkLabel="Book your MOT" />
             ))}
           </div>
         </div>
@@ -262,7 +263,7 @@ export default function MOTPage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="Step by Step" title="How Your MOT Works at Ignition Autocare" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href={bookingUrl("mot")} />
           </div>
         </div>
       </section>

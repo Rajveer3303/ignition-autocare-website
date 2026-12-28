@@ -14,6 +14,7 @@ import {
   TagIcon,
   TruckIcon,
 } from "@/components/Icons";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "About Us | Ignition Autocare, Castleford Garage",
@@ -107,7 +108,7 @@ export default function AboutPage() {
           <SectionHeader title="About Our Mission" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {MISSION.map((m, i) => (
-              <FeatureCard key={m.title} {...m} delay={i * 0.1} />
+              <FeatureCard key={m.title} {...m} delay={i * 0.1} href="/why-choose-us" linkLabel="Why choose us" />
             ))}
           </div>
         </div>
@@ -117,7 +118,7 @@ export default function AboutPage() {
         <SectionHeader title="Why Choose Ignition Autocare" />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_CHOOSE.map((c, i) => (
-            <FeatureCard key={c.title} {...c} delay={i * 0.1} />
+            <FeatureCard key={c.title} {...c} delay={i * 0.1} href="/why-choose-us" linkLabel="Why choose us" />
           ))}
         </div>
       </section>
@@ -138,7 +139,7 @@ export default function AboutPage() {
           </Reveal>
           <div className="mt-12 flex justify-center">
             <Reveal delay={0.1}>
-              <div className="flex flex-col items-center rounded-2xl border border-ink-900/5 bg-white p-8 shadow-card text-center w-64">
+              <ServiceLink href="/meet-the-team" name="Casey" location="team_card" className="flex flex-col items-center rounded-2xl border border-ink-900/5 bg-white p-8 shadow-card text-center w-64 transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                 <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-100 text-4xl">
                   👋
                 </span>
@@ -147,7 +148,7 @@ export default function AboutPage() {
                 <p className="mt-3 text-sm text-ink-500 leading-relaxed">
                   Keeping the workshop running smoothly and making sure every customer leaves satisfied. Casey&apos;s the first point of contact and the person who ties everything together.
                 </p>
-              </div>
+              </ServiceLink>
             </Reveal>
           </div>
           <div className="mt-10 text-center">

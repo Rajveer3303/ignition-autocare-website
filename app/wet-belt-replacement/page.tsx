@@ -18,6 +18,7 @@ import {
   WrenchIcon,
 } from "@/components/Icons";
 import { SITE } from "@/lib/site";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Wet Belt Replacement in Castleford | Ignition Autocare",
@@ -269,11 +270,11 @@ export default function WetBeltReplacementPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COMMON_CARS.map((c, i) => (
               <Reveal key={c.make} delay={(i % 3) * 0.08} className="h-full">
-                <div className="h-full rounded-2xl border border-ink-900/5 bg-white p-6 shadow-sm">
+                <ServiceLink href="#book" name={c.make} location="info_box" className="h-full rounded-2xl border border-ink-900/5 bg-white p-6 shadow-sm block transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                   <h3 className="text-lg font-bold text-ink-900">{c.make}</h3>
                   <p className="mt-1 text-sm font-semibold text-brand-600">{c.engines}</p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{c.models}</p>
-                </div>
+                </ServiceLink>
               </Reveal>
             ))}
           </div>
@@ -289,7 +290,7 @@ export default function WetBeltReplacementPage() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WARNING_SIGNS.map((w, i) => (
-            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} />
+            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} href="#book" linkLabel="Get a quote" />
           ))}
         </div>
       </section>
@@ -305,7 +306,8 @@ export default function WetBeltReplacementPage() {
           <ul className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-2">
             {INCLUDED.map((item, i) => (
               <Reveal key={item.label} delay={(i % 2) * 0.06}>
-                <li className="flex h-full items-start gap-3 rounded-xl border border-ink-900/5 bg-white p-4 shadow-sm">
+                <li className="h-full">
+                <ServiceLink href="#book" name={item.label} location="info_box" className="flex h-full items-start gap-3 rounded-xl border border-ink-900/5 bg-white p-4 shadow-sm transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-600">
                     ✓
                   </span>
@@ -313,6 +315,7 @@ export default function WetBeltReplacementPage() {
                     <p className="text-sm font-bold text-ink-900">{item.label}</p>
                     <p className="text-xs text-ink-500">{item.desc}</p>
                   </div>
+                </ServiceLink>
                 </li>
               </Reveal>
             ))}
@@ -353,7 +356,7 @@ export default function WetBeltReplacementPage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="Step by Step" title="How Our Wet Belt Service Works" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href="#book" />
           </div>
         </div>
       </section>
@@ -379,7 +382,7 @@ export default function WetBeltReplacementPage() {
               icon: <TagIcon />,
             },
           ].map((f, i) => (
-            <FeatureCard key={f.title} {...f} delay={i * 0.1} />
+            <FeatureCard key={f.title} {...f} delay={i * 0.1} href="#book" linkLabel="Get a quote" />
           ))}
         </div>
       </section>

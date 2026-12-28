@@ -21,6 +21,7 @@ import {
 import { breadcrumbSchema } from "@/lib/schema";
 import { BRANCHES, REVIEW_STATS, SERVICE_LINKS, SITE } from "@/lib/site";
 import { TOWNS, getTown, placeList } from "@/lib/towns";
+import { bookingUrl } from "@/lib/booking";
 
 export const dynamicParams = false;
 
@@ -259,7 +260,7 @@ export default function TownPage({ params }: { params: { town: string } }) {
         <SectionHeader eyebrow="Why Ignition Autocare" title="Dealer Standard, Independent Prices" />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WHY.map((w, i) => (
-            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} />
+            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} href="/why-choose-us" linkLabel="Why choose us" />
           ))}
         </div>
       </section>
@@ -269,7 +270,7 @@ export default function TownPage({ params }: { params: { town: string } }) {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="Step by Step" title="How It Works" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href={bookingUrl()} />
           </div>
         </div>
       </section>

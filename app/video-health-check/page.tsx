@@ -9,6 +9,7 @@ import TapToPlayVideo from "@/components/TapToPlayVideo";
 import TrustedGarage from "@/components/TrustedGarage";
 import { ShieldCheckIcon, GaugeIcon, WrenchIcon, CarIcon } from "@/components/Icons";
 import Link from "next/link";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Free Video Health Check | Ignition Autocare Castleford",
@@ -105,7 +106,7 @@ export default function VideoHealthCheckPage() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((b, i) => (
-            <FeatureCard key={b.title} {...b} delay={i * 0.1} />
+            <FeatureCard key={b.title} {...b} delay={i * 0.1} href={bookingUrl("full-service")} linkLabel="Book a service" />
           ))}
         </div>
       </section>
@@ -114,7 +115,7 @@ export default function VideoHealthCheckPage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="The Process" title="What Happens Step by Step" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href={bookingUrl("full-service")} />
           </div>
         </div>
       </section>

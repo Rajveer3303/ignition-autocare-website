@@ -32,6 +32,7 @@ import {
 } from "@/components/Icons";
 import { HOME_FAQS, REVIEW_STATS } from "@/lib/site";
 import { BLOG_POSTS } from "@/lib/blog";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "MOT & Car Garage in Castleford | Ignition Autocare",
@@ -298,7 +299,7 @@ export default function HomePage() {
           <SectionHeader title="Why Choose Ignition Autocare" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE.map((c, i) => (
-              <FeatureCard key={c.title} icon={c.icon} title={c.title} text={c.text} delay={i * 0.1} />
+              <FeatureCard key={c.title} icon={c.icon} title={c.title} text={c.text} delay={i * 0.1} href="/why-choose-us" linkLabel="Why choose us" />
             ))}
           </div>
         </div>
@@ -339,7 +340,7 @@ export default function HomePage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="The Process" title="How It Works" />
           <div className="mt-14">
-            <ProcessSteps steps={PROCESS_STEPS} />
+            <ProcessSteps steps={PROCESS_STEPS} href={bookingUrl()} />
           </div>
         </div>
       </section>
@@ -353,7 +354,7 @@ export default function HomePage() {
         <div className="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
           {PRICING_PLANS.map((plan, i) => (
             <Reveal key={plan.name} delay={i * 0.12} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl border-2 border-ink-900/5 bg-white p-8 shadow-card">
+              <ServiceLink href={plan.href} name={plan.name} location="pricing_plan" className="flex h-full flex-col rounded-3xl border-2 border-ink-900/5 bg-white p-8 shadow-card transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                 <h3 className="text-xl font-extrabold uppercase tracking-wide text-ink-900">
                   {plan.name}
                 </h3>
@@ -367,10 +368,8 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <Link href={plan.href} className="btn-primary mt-8 w-full">
-                  Learn More
-                </Link>
-              </div>
+                <span className="btn-primary mt-8 w-full">Learn More</span>
+              </ServiceLink>
             </Reveal>
           ))}
         </div>

@@ -3,6 +3,7 @@ import { REVIEW_STATS, TESTIMONIALS } from "@/lib/site";
 import CTASection from "@/components/CTASection";
 import SectionHeader from "@/components/SectionHeader";
 import Reveal from "@/components/Reveal";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Customer Reviews | Ignition Autocare Castleford",
@@ -60,7 +61,8 @@ export default function ReviewsPage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.05}>
-              <article className="flex h-full flex-col rounded-2xl border border-ink-900/5 bg-white p-6 shadow-card">
+              <ServiceLink href="https://www.google.com/maps/search/Ignition+Autocare+Castleford+WF10+4FA" name="Customer review" location="reviews_page" className="block h-full">
+              <article className="flex h-full flex-col rounded-2xl border border-ink-900/5 bg-white p-6 shadow-card transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                 <StarRating />
                 <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-ink-700">
                   &ldquo;{t.text}&rdquo;
@@ -75,6 +77,7 @@ export default function ReviewsPage() {
                   </div>
                 </div>
               </article>
+              </ServiceLink>
             </Reveal>
           ))}
         </div>

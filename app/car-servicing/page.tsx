@@ -17,6 +17,8 @@ import {
   TagIcon,
   WrenchIcon,
 } from "@/components/Icons";
+import { bookingUrl } from "@/lib/booking";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Car Servicing in Castleford | Ignition Autocare",
@@ -27,18 +29,21 @@ export const metadata: Metadata = {
 const SERVICE_TYPES = [
   {
     title: "Interim Service",
+    slug: "interim-service",
     text: "Ideal for cars driven more than 12,000 miles a year. Covers an oil & filter change, fluid top-ups, tyre condition, battery check, brake visual inspection, and a safety check of key components.",
     icon: <WrenchIcon />,
     freq: "Every 6 months or 6,000 miles",
   },
   {
     title: "Full Service",
+    slug: "full-service",
     text: "Our most popular service. Covers everything in the Interim plus air filter, brake fluid condition, full multi-point inspection of brakes, suspension, steering, and exhaust, plus a free video health check.",
     icon: <GaugeIcon />,
     freq: "Every 12 months or 12,000 miles",
   },
   {
     title: "Major Service",
+    slug: "major-service",
     text: "The most comprehensive service we offer. Everything in the Full Service plus a deeper component inspection for long-term reliability and peace of mind.",
     icon: <ShieldCheckIcon />,
     freq: "Every 24 months or 24,000 miles",
@@ -166,16 +171,17 @@ export default function CarServicingPage() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {SERVICE_TYPES.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1}>
-              <div className="flex h-full flex-col rounded-2xl border border-ink-900/5 bg-white p-6 shadow-card">
+              <ServiceLink href={bookingUrl(s.slug)} name={s.title} location="service_type" className="flex h-full flex-col rounded-2xl border border-ink-900/5 bg-white p-6 shadow-card transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
                   {s.icon}
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-bold text-ink-900">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{s.text}</p>
-                <div className="mt-4 text-xs font-semibold text-ink-500">
-                  {s.freq}
-                </div>
-              </div>
+                <div className="mt-4 text-xs font-semibold text-ink-500">{s.freq}</div>
+                <span className="mt-3 text-sm font-bold text-brand-600">
+                  Book this service <span aria-hidden="true">→</span>
+                </span>
+              </ServiceLink>
             </Reveal>
           ))}
         </div>
@@ -187,7 +193,7 @@ export default function CarServicingPage() {
           <SectionHeader eyebrow="Why Service Regularly?" title="What Regular Servicing Actually Does for Your Car" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {BENEFITS.map((b, i) => (
-              <FeatureCard key={b.title} {...b} delay={i * 0.1} />
+              <FeatureCard key={b.title} {...b} delay={i * 0.1} href={bookingUrl("full-service")} linkLabel="Book a service" />
             ))}
           </div>
         </div>
@@ -214,10 +220,10 @@ export default function CarServicingPage() {
                 { label: "Video health check", val: "Free ✓" },
                 { label: "12-month parts guarantee", val: "Included ✓" },
               ].map((item) => (
-                <div key={item.label} className="rounded-xl border border-ink-900/5 bg-white p-3 shadow-sm">
+                <ServiceLink key={item.label} href={bookingUrl("full-service")} name={item.label} location="info_box" className="rounded-xl border border-ink-900/5 bg-white p-3 shadow-sm block transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                   <p className="text-xs text-ink-500">{item.label}</p>
                   <p className="mt-0.5 text-sm font-bold text-brand-600">{item.val}</p>
-                </div>
+                </ServiceLink>
               ))}
             </div>
           </Reveal>
@@ -238,7 +244,7 @@ export default function CarServicingPage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="Step by Step" title="How Your Service Works" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href={bookingUrl("full-service")} />
           </div>
         </div>
       </section>

@@ -19,6 +19,8 @@ import {
   WrenchIcon,
 } from "@/components/Icons";
 import { SITE } from "@/lib/site";
+import { bookingUrl } from "@/lib/booking";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Free Collection & Delivery Service | Ignition Autocare",
@@ -161,7 +163,7 @@ export default function CollectionDeliveryPage() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {BENEFITS.map((b, i) => (
-            <FeatureCard key={b.title} {...b} delay={(i % 3) * 0.1} />
+            <FeatureCard key={b.title} {...b} delay={(i % 3) * 0.1} href={bookingUrl("full-service")} linkLabel="Book online" />
           ))}
         </div>
       </section>
@@ -187,12 +189,14 @@ export default function CollectionDeliveryPage() {
             </p>
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {WHAT_WE_COLLECT_FOR.map((item) => (
-                <li key={item.label} className="flex items-start gap-3 rounded-xl border border-ink-900/5 bg-white p-4 shadow-sm">
+                <li key={item.label} className="h-full">
+                <ServiceLink href={bookingUrl("full-service")} name={item.label} location="info_box" className="flex items-start gap-3 rounded-xl border border-ink-900/5 bg-white p-4 shadow-sm h-full transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600 text-xs font-bold">✓</span>
                   <div>
                     <p className="text-sm font-bold text-ink-900">{item.label}</p>
                     <p className="text-xs text-ink-500">{item.desc}</p>
                   </div>
+                </ServiceLink>
                 </li>
               ))}
             </ul>
@@ -209,7 +213,7 @@ export default function CollectionDeliveryPage() {
       <section className="container-site py-10 sm:py-16">
         <SectionHeader eyebrow="Step by Step" title="How Collection & Delivery Works" />
         <div className="mt-14">
-          <ProcessSteps steps={STEPS} />
+          <ProcessSteps steps={STEPS} href={bookingUrl("full-service")} />
         </div>
       </section>
 

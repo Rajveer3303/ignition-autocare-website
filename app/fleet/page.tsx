@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import TrustedGarage from "@/components/TrustedGarage";
 import { ShieldCheckIcon, GaugeIcon, WrenchIcon, CarIcon } from "@/components/Icons";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Fleet & Business Customers | Ignition Autocare Castleford",
@@ -87,7 +88,7 @@ export default function FleetPage() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FLEET_SERVICES.map((s, i) => (
-            <FeatureCard key={s.title} {...s} delay={(i % 3) * 0.1} />
+            <FeatureCard key={s.title} {...s} delay={(i % 3) * 0.1} href="#fleet-form" linkLabel="Enquire now" />
           ))}
         </div>
       </section>
@@ -103,19 +104,22 @@ export default function FleetPage() {
               />
               <ul className="mt-8 space-y-3">
                 {WHO_WE_WORK_WITH.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-ink-700">
+                  <li key={item}>
+                  <ServiceLink href="#fleet-form" name={item} location="info_box" className="flex items-center gap-3 text-ink-700 transition hover:text-brand-600">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                       <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
                         <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
                       </svg>
                     </span>
                     {item}
+                  </ServiceLink>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Fleet enquiry form */}
+            <div id="fleet-form" className="scroll-mt-24 rounded-2xl target:ring-4 target:ring-brand-300">
             <Reveal>
               <div className="rounded-2xl border border-ink-900/5 bg-white p-6 shadow-card sm:p-8">
                 <h3 className="font-heading text-xl font-bold text-ink-900">Fleet Enquiry</h3>
@@ -125,6 +129,7 @@ export default function FleetPage() {
                 <FleetEnquiryForm />
               </div>
             </Reveal>
+            </div>
           </div>
         </div>
       </section>

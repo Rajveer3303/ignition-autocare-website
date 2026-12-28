@@ -11,6 +11,8 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import TrustedGarage from "@/components/TrustedGarage";
 import { ShieldCheckIcon, GaugeIcon, WrenchIcon, CarIcon } from "@/components/Icons";
+import { bookingUrl } from "@/lib/booking";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Air Conditioning Service in Castleford | Ignition Autocare",
@@ -149,14 +151,14 @@ export default function AirConditioningPage() {
             There are two types of air con refrigerant used in UK cars. Using the wrong one can damage your system.
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-ink-900/5 bg-slate-50 p-4">
+            <ServiceLink href={bookingUrl("air-conditioning")} name="R134A" location="info_box" className="rounded-xl border border-ink-900/5 bg-slate-50 p-4 block transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
               <p className="font-bold text-ink-900">R134A</p>
               <p className="mt-1 text-sm text-ink-600">Used in most cars manufactured before 2017. The standard refrigerant for older vehicles.</p>
-            </div>
-            <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+            </ServiceLink>
+            <ServiceLink href={bookingUrl("air-conditioning-r1234yf")} name="R1234YF" location="info_box" className="rounded-xl border border-brand-200 bg-brand-50 p-4 block transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
               <p className="font-bold text-ink-900">R1234YF</p>
               <p className="mt-1 text-sm text-ink-600">Required in most cars manufactured from 2017 onwards. More environmentally friendly but costs more to recharge.</p>
-            </div>
+            </ServiceLink>
           </div>
           <p className="mt-4 text-sm text-ink-500">Not sure which your car uses? We&apos;ll identify it from your registration — no need to know in advance.</p>
         </Reveal>
@@ -204,7 +206,7 @@ export default function AirConditioningPage() {
         <SectionHeader eyebrow="Common Problems" title="Signs Your System Needs Attention" />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SYMPTOMS.map((s, i) => (
-            <FeatureCard key={s.title} {...s} delay={i * 0.1} />
+            <FeatureCard key={s.title} {...s} delay={i * 0.1} href={bookingUrl("air-conditioning")} linkLabel="Book air con" />
           ))}
         </div>
       </section>
@@ -214,7 +216,7 @@ export default function AirConditioningPage() {
           <SectionHeader eyebrow="What's Included" title="Our Air Con Service Covers" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHAT_INCLUDED.map((w, i) => (
-              <FeatureCard key={w.title} {...w} delay={i * 0.1} />
+              <FeatureCard key={w.title} {...w} delay={i * 0.1} href={bookingUrl("air-conditioning")} linkLabel="Book air con" />
             ))}
           </div>
         </div>
@@ -223,7 +225,7 @@ export default function AirConditioningPage() {
       <section className="container-site py-10 sm:py-16">
         <SectionHeader eyebrow="The Process" title="How It Works" />
         <div className="mt-14">
-          <ProcessSteps steps={STEPS} />
+          <ProcessSteps steps={STEPS} href={bookingUrl("air-conditioning")} />
         </div>
       </section>
 

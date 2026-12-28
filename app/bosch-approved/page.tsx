@@ -8,6 +8,7 @@ import TrustedGarage from "@/components/TrustedGarage";
 import { ShieldCheckIcon, GaugeIcon, WrenchIcon, CarIcon, TagIcon } from "@/components/Icons";
 import FAQAccordion from "@/components/FAQAccordion";
 import Reveal from "@/components/Reveal";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Bosch Approved Garage in Castleford | Ignition Autocare",
@@ -93,7 +94,7 @@ export default function BoschApprovedPage() {
         </p>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WHAT_IT_MEANS.map((w, i) => (
-            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} />
+            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} href={bookingUrl()} linkLabel="Book online" />
           ))}
         </div>
       </section>

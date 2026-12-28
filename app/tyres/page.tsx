@@ -129,7 +129,7 @@ export default function TyresPage() {
         </p>
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {TYRE_TYPES.map((t, i) => (
-            <FeatureCard key={t.title} {...t} delay={i * 0.1} />
+            <FeatureCard key={t.title} {...t} delay={i * 0.1} href="#book" linkLabel="Check tyre prices" />
           ))}
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function TyresPage() {
           <SectionHeader eyebrow="What's Included" title="Why Book Your Tyres With Us?" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((f, i) => (
-              <FeatureCard key={f.title} {...f} delay={i * 0.1} />
+              <FeatureCard key={f.title} {...f} delay={i * 0.1} href="#book" linkLabel="Check tyre prices" />
             ))}
           </div>
         </div>

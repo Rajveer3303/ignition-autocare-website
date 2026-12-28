@@ -16,6 +16,7 @@ import {
   WheelIcon,
   WrenchIcon,
 } from "@/components/Icons";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Wheel Alignment & Tracking in Castleford | Ignition Autocare",
@@ -131,7 +132,7 @@ export default function WheelAlignmentPage() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((b, i) => (
-            <FeatureCard key={b.title} {...b} delay={i * 0.1} />
+            <FeatureCard key={b.title} {...b} delay={i * 0.1} href={bookingUrl("full-wheel-alignment")} linkLabel="Book wheel alignment" />
           ))}
         </div>
       </section>
@@ -141,7 +142,7 @@ export default function WheelAlignmentPage() {
           <SectionHeader title="Expert Wheel Tracking & Alignment Services" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {SERVICES.map((s, i) => (
-              <FeatureCard key={s.title} {...s} delay={i * 0.1} />
+              <FeatureCard key={s.title} {...s} delay={i * 0.1} href={bookingUrl("full-wheel-alignment")} linkLabel="Book wheel alignment" />
             ))}
           </div>
         </div>
@@ -152,7 +153,7 @@ export default function WheelAlignmentPage() {
       <section className="container-site py-10 sm:py-16">
         <SectionHeader eyebrow="Our Process" title="Our Wheel Alignment Process" />
         <div className="mt-14">
-          <ProcessSteps steps={STEPS} />
+          <ProcessSteps steps={STEPS} href={bookingUrl("full-wheel-alignment")} />
         </div>
       </section>
 
@@ -161,7 +162,7 @@ export default function WheelAlignmentPage() {
           <SectionHeader title="Why Choose Us?" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {WHY.map((w, i) => (
-              <FeatureCard key={w.title} {...w} delay={i * 0.1} />
+              <FeatureCard key={w.title} {...w} delay={i * 0.1} href={bookingUrl("full-wheel-alignment")} linkLabel="Book wheel alignment" />
             ))}
           </div>
         </div>

@@ -6,6 +6,8 @@ import CustomerVideo from "@/components/CustomerVideo";
 import Link from "next/link";
 import { ShieldCheckIcon, GaugeIcon, WrenchIcon, CarIcon, TagIcon, WheelIcon, DiscIcon } from "@/components/Icons";
 import { REVIEW_STATS } from "@/lib/site";
+import ServiceLink from "@/components/ServiceLink";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Why Choose Our Garage in Castleford? | Ignition Autocare",
@@ -141,8 +143,11 @@ export default function WhyChooseUsPage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {REASONS.map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 0.08}>
-              <div
-                className={`flex h-full flex-col rounded-2xl border p-6 ${
+              <ServiceLink
+                href={r.link ?? bookingUrl()}
+                name={r.title}
+                location="why_card"
+                className={`flex h-full flex-col rounded-2xl border p-6 transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50 ${
                   r.highlight
                     ? "border-brand-200 bg-brand-50"
                     : "border-ink-900/5 bg-white shadow-card"
@@ -153,15 +158,8 @@ export default function WhyChooseUsPage() {
                 </span>
                 <h3 className="font-heading text-lg font-bold text-ink-900">{r.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{r.text}</p>
-                {r.link && (
-                  <Link
-                    href={r.link}
-                    className="mt-4 text-sm font-semibold text-brand-600 hover:underline"
-                  >
-                    {r.linkLabel}
-                  </Link>
-                )}
-              </div>
+                <span className="mt-4 text-sm font-semibold text-brand-600">{r.linkLabel ?? "Book online →"}</span>
+              </ServiceLink>
             </Reveal>
           ))}
         </div>

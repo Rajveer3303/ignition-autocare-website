@@ -1,3 +1,5 @@
+import ServiceLink from "@/components/ServiceLink";
+import { bookingUrl } from "@/lib/booking";
 import type { Metadata } from "next";
 import RegLookupForm from "@/components/RegLookupForm";
 import ReviewStrip from "@/components/ReviewStrip";
@@ -52,13 +54,16 @@ export default function BookPage() {
         {/* Reassurance strip */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {REASSURANCE.map((r) => (
-            <div
+            <ServiceLink
               key={r.text}
-              className="flex items-start gap-3 rounded-xl border border-ink-900/5 bg-white p-4 shadow-sm"
+              href={bookingUrl()}
+              name={r.text}
+              location="info_box"
+              className="flex items-start gap-3 rounded-xl border border-ink-900/5 bg-white p-4 shadow-sm transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50"
             >
               <span className="mt-0.5 shrink-0 text-brand-500">{r.icon}</span>
               <p className="text-sm text-ink-700">{r.text}</p>
-            </div>
+            </ServiceLink>
           ))}
         </div>
 

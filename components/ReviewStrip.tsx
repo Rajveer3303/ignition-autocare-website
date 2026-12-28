@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ServiceLink from "@/components/ServiceLink";
 import { GoogleIcon, StarIcon } from "@/components/Icons";
 import { REVIEW_STATS, TESTIMONIALS } from "@/lib/site";
 
@@ -45,8 +46,11 @@ export default function ReviewStrip({
   const review = TESTIMONIALS[index];
 
   return (
-    <div
-      className={`rounded-2xl border px-4 py-3 ${
+    <ServiceLink
+      href="/reviews"
+      name="Google reviews"
+      location="review_strip"
+      className={`block rounded-2xl border px-4 py-3 transition hover:border-brand-300 ${
         dark
           ? "border-white/15 bg-white/10 backdrop-blur-sm"
           : "border-ink-900/5 bg-ink-50"
@@ -87,6 +91,6 @@ export default function ReviewStrip({
           — {shortName(review.name)}
         </cite>
       </blockquote>
-    </div>
+    </ServiceLink>
   );
 }

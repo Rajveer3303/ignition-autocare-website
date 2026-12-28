@@ -167,9 +167,11 @@ export default function LocalRecoveryPage() {
           </div>
           <ContactButtons message={RECOVERY_WA} className="mt-5" />
         </Reveal>
-        <Reveal className="mx-auto mt-6 max-w-3xl">
-          <RecoveryQuote />
-        </Reveal>
+        <div id="recovery-quote" className="mx-auto mt-6 max-w-3xl scroll-mt-24 rounded-2xl target:ring-4 target:ring-brand-300">
+          <Reveal>
+            <RecoveryQuote />
+          </Reveal>
+        </div>
       </section>
 
       {/* Recovery truck image */}
@@ -193,7 +195,7 @@ export default function LocalRecoveryPage() {
         </p>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <FeatureCard key={s.title} {...s} delay={(i % 3) * 0.1} />
+            <FeatureCard key={s.title} {...s} delay={(i % 3) * 0.1} href="#recovery-quote" linkLabel="Get a recovery quote" />
           ))}
         </div>
       </section>
@@ -203,7 +205,7 @@ export default function LocalRecoveryPage() {
         <div className="container-site py-10 sm:py-16">
           <SectionHeader eyebrow="What Happens" title="From Breakdown to Back on the Road" />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href="#recovery-quote" />
           </div>
         </div>
       </section>

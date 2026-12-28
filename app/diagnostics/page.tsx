@@ -8,6 +8,8 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import TrustedGarage from "@/components/TrustedGarage";
 import { GaugeIcon, ShieldCheckIcon, WrenchIcon, CarIcon } from "@/components/Icons";
+import { bookingUrl } from "@/lib/booking";
+import ServiceLink from "@/components/ServiceLink";
 
 export const metadata: Metadata = {
   title: "Vehicle Diagnostics in Castleford | Ignition Autocare",
@@ -138,11 +140,11 @@ export default function DiagnosticsPage() {
               { colour: "bg-amber-400", label: "Amber / Yellow", action: "A warning — something needs attention soon. The car may still be driveable, but book a diagnostic check before the problem worsens." },
               { colour: "bg-green-500", label: "Green / Blue", action: "Informational only — a system is active (headlights, cruise control, etc.). No action needed unless you weren't expecting it." },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-ink-900/5 bg-white p-5 shadow-sm">
+              <ServiceLink key={item.label} href={bookingUrl("diagnostics")} name={item.label} location="info_box" className="rounded-xl border border-ink-900/5 bg-white p-5 shadow-sm block transition hover:border-brand-300 hover:shadow-card-hover active:bg-brand-50">
                 <span className={`inline-block h-4 w-4 rounded-full ${item.colour}`} />
                 <p className="mt-2 font-bold text-ink-900">{item.label}</p>
                 <p className="mt-1 text-sm text-ink-600">{item.action}</p>
-              </div>
+              </ServiceLink>
             ))}
           </div>
         </Reveal>
@@ -158,7 +160,7 @@ export default function DiagnosticsPage() {
         </p>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WARNING_LIGHTS.map((w, i) => (
-            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} />
+            <FeatureCard key={w.title} {...w} delay={(i % 3) * 0.1} href={bookingUrl("diagnostics")} linkLabel="Book diagnostics" />
           ))}
         </div>
       </section>
@@ -170,7 +172,7 @@ export default function DiagnosticsPage() {
             title="What Happens During a Diagnostics Check?"
           />
           <div className="mt-14">
-            <ProcessSteps steps={STEPS} />
+            <ProcessSteps steps={STEPS} href={bookingUrl("diagnostics")} />
           </div>
         </div>
       </section>

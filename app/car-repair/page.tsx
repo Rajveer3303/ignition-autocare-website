@@ -15,6 +15,7 @@ import {
   WheelIcon,
   WrenchIcon,
 } from "@/components/Icons";
+import { bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Car Repairs in Castleford | Ignition Autocare",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     "Car repairs in Castleford for all makes and models, from minor faults to major engine work. Fast, high-quality repairs at fair prices. Book online today.",
 };
 
-const BOOK_DIAGNOSIS = { href: "#book", linkLabel: "Book a £50 diagnosis" };
+const BOOK_DIAGNOSIS = { href: bookingUrl("general-repair-diagnostic"), linkLabel: "Book a £50 diagnosis" };
 
 const REPAIR_SERVICES = [
   { title: "Engine Diagnostics & Repairs", text: "Advanced diagnostics to pinpoint and fix engine faults fast.", icon: <GaugeIcon />, href: "/diagnostics" },
@@ -89,7 +90,7 @@ export default function CarRepairPage() {
       <section className="container-site py-10 sm:py-16">
         <SectionHeader eyebrow="Our Process" title="How It Works" />
         <div className="mt-14">
-          <ProcessSteps steps={STEPS} />
+          <ProcessSteps steps={STEPS} href={bookingUrl("general-repair-diagnostic")} />
         </div>
       </section>
 
@@ -98,7 +99,7 @@ export default function CarRepairPage() {
           <SectionHeader title="Why Choose Us?" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {WHY.map((w, i) => (
-              <FeatureCard key={w.title} {...w} delay={i * 0.1} />
+              <FeatureCard key={w.title} {...w} delay={i * 0.1} href={bookingUrl("general-repair-diagnostic")} linkLabel="Book a £50 diagnosis" />
             ))}
           </div>
         </div>

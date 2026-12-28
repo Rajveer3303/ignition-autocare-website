@@ -113,7 +113,7 @@ export default function MeetTheTeamPage() {
           <SectionHeader eyebrow="Our Standards" title="What You Can Expect From Us" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {VALUES.map((v, i) => (
-              <FeatureCard key={v.title} {...v} delay={(i % 3) * 0.1} />
+              <FeatureCard key={v.title} {...v} delay={(i % 3) * 0.1} href="/why-choose-us" linkLabel="Why choose us" />
             ))}
           </div>
         </div>
